@@ -1,5 +1,21 @@
 # Dukaan Sites
 
+> Submission for the **Shyft Studio AI Engineer Intern assignment** · built by Rishi ([@rishibhargava14](https://github.com/rishibhargava14))
+
+## Try it now
+
+| | |
+|---|---|
+| **Live demo** | https://rishibhargava14-shyft-web.onrender.com |
+| **Repo** | https://github.com/rishibhargava14/shyft-studio |
+| **Owner login (hosted demo)** | phone `9000000102` (Glow Salon owner) · code `123456` |
+
+Sample websites that the system generated and published: [Sharma's Bakery](https://rishibhargava14-shyft-web.onrender.com/s/sharmas-bakery) · [Glow Salon](https://rishibhargava14-shyft-web.onrender.com/s/glow-salon) · [QuickFix Plumbing](https://rishibhargava14-shyft-web.onrender.com/s/quickfix-plumbing) · [Dr. Mehta Dental Clinic](https://rishibhargava14-shyft-web.onrender.com/s/dr-mehta-dental-clinic) · [Bright Minds Tutorials](https://rishibhargava14-shyft-web.onrender.com/s/bright-minds-tutorials) · [Chai Adda Café](https://rishibhargava14-shyft-web.onrender.com/s/chai-adda-cafe)
+
+To see the owner side, open the live demo, tap **Log in** and use the phone and code above. Or start a brand-new business with any other phone number and the same code. The hosted demo runs in **mock mode** (see [Known limitations](#known-limitations)).
+
+> The demo is on Render's free tier. If nobody has visited for a while, the first load can take up to a minute while the service wakes up.
+
 An AI website builder for small Indian businesses (bakeries, salons, clinics, tutors, plumbers) where **the owner never writes a prompt**. We look the business up, read photos of the menu board and visiting card, ask 8–14 tap-and-talk questions in Hindi, English or Hinglish, and build a fast, fact-checked website from the answers. After launch the owner keeps it current by sending a WhatsApp-style message ("closed Monday for Diwali", a photo + "new item mango cheesecake 250"). Every change is previewed and only goes live after they reply **YES**.
 
 Nothing on a generated site is made up. Facts come from a versioned business profile with provenance; an LLM writes only the prose around them, and a FactChecker removes any claim the profile can't support.
@@ -8,6 +24,16 @@ Nothing on a generated site is made up. Facts come from a versioned business pro
 - **[DECISIONS.md](DECISIONS.md)**: every design decision, with the alternatives and why
 - **[PLAN.md](PLAN.md)**: build phases and their status
 - **[evals/report.md](evals/report.md)** and **[evals/lighthouse.md](evals/lighthouse.md)**: quality results for the six golden businesses
+
+## How this answers the brief
+
+The brief asked for a website builder where the owner never writes a prompt, and for a product rather than a feature demo.
+
+- **The system does the asking.** There is no prompt box. Discovery (Google Places, photos of the menu board and visiting card, website, Instagram handle) pre-fills a business profile. A scored question bank then asks only what is still missing: 8–14 taps or voice notes in Hindi, English or Hinglish. Skip and "not sure" are always allowed.
+- **A site that feels theirs.** The owner's own sentences are quoted on the site, their photos are used, and their taste decides the look (this-or-that questions drive the design engine).
+- **Nothing is made up.** Prices, hours, addresses and reviews are copied from the profile by code. The LLM only writes the prose around them, and a FactChecker removes any claim the profile cannot support.
+- **How it runs day to day.** The owner changes the site by sending a message ("closed Monday for Diwali", a photo plus "new item mango cheesecake 250"). Every change is previewed and goes live only after YES. Nudges, a Monday digest, an enquiries and bookings inbox, and simple visit insights all run on the same profile.
+- **How it is presented and handed over.** Live link at `/s/{slug}`, a printable QR poster (PDF), a WhatsApp share image and ready-to-send message, a downloadable website (.zip) and a data export.
 
 ## Quick start (no API keys needed)
 
@@ -138,6 +164,22 @@ flowchart LR
 
 See [DECISIONS.md](DECISIONS.md) for the reasoning behind each piece.
 
+## Stack and why
+
+| Part | Choice | Why |
+|---|---|---|
+| API | **FastAPI** (Python 3.12, managed by `uv`) | The agent and LLM tooling (Google ADK, LiteLLM, Pydantic structured output) lives in Python. |
+| Agents | **Google ADK**, one `LlmAgent` per step with a Pydantic `output_schema`; a custom orchestrator agent runs the pipeline | Every LLM output is validated, retried once on failure, then fails loudly. Each step gets its own short session so earlier outputs do not leak into later prompts (DECISIONS #6, #7, #35). |
+| Any model | Provider layer: **owner key → server `.env` → mock**, any LiteLLM provider | Owners can bring their own keys, and every service can fall back to a mock (DECISIONS #8, #11). |
+| Web app | **Next.js** (App Router) + Tailwind | Mobile-first builder; published sites are server-rendered with no hydration, so they stay fast on 4G. |
+| Site rendering | **`packages/site-kit`**: React on the server, hand-written CSS, a ~16 KB vanilla `runtime.js` | One renderer for the editor preview, live site, export zip and poster, so "export looks identical" (DECISIONS #20, #21). |
+| Database | **SQLAlchemy 2 + Alembic**; SQLite locally, Postgres in production | Portable types, so `DATABASE_URL` is the only switch. |
+| Jobs | **DB-backed queue + in-process worker and scheduler** | No Redis to run, and the same code works on SQLite and Postgres (DECISIONS #4, #5). |
+| Types | Pydantic → JSON Schema → generated TypeScript types | API and UI cannot drift apart. |
+| Deploy | **Docker** images + **Render** Blueprint (`render.yaml`) | Two services (API, web) and one Postgres, created from a single file. |
+
+The full list of 80 decisions, with the alternatives considered, is in [DECISIONS.md](DECISIONS.md).
+
 ## Repository layout
 
 ```
@@ -177,12 +219,24 @@ The E2E suite starts its own seeded API (port 8001) and web app (port 3001) in m
 - `/admin/llm` (admins only) shows every LLM call with prompt id, inputs hash, output, latency and tokens.
 
 
-## Deploying on Render (free tier) — read this before you demo
+## Deploying on Render (free tier)
 
-- **Cold starts:** free services sleep after ~15 minutes. `.github/workflows/keepalive.yml` pings the API and a sample site every 10 minutes. Enable Actions on the repo.
-- **Storage:** `STORAGE_BACKEND=local` writes to an ephemeral disk, so uploaded photos vanish on restart (the seeded demo is regenerated, so it is unaffected). For anything real set `STORAGE_BACKEND=s3` and the `S3_*` variables (Cloudflare R2 and Backblaze B2 have free tiers).
-- **Database:** use Neon Postgres via `DATABASE_URL`, as in `render.yaml`.
-- **Demo data:** every start runs the idempotent seed. It also re-creates upcoming booking slots, and a daily job keeps them topped up, so the salon booking widget always has times to pick.
+This is how the live demo is deployed. `render.yaml` at the repo root defines two Docker web services: `rishibhargava14-shyft-api` and `rishibhargava14-shyft-web`.
+
+1. Push the repo to GitHub. `render.yaml` must be at the **top level** of the repo, or Render reports "render.yaml not found".
+2. Create a Postgres database (Render Postgres or Neon) and copy its connection string. Use the *internal* URL if the database is in the same region as the API; otherwise use the *external* URL and add `?sslmode=require`.
+3. In Render: **New → Blueprint →** pick the repo → branch `main`.
+4. When Render asks for `DATABASE_URL` for the API service, paste the connection string. It is deliberately **not** in the repo. `APP_SECRET` is generated for you.
+5. Deploy. The first build takes about 10–15 minutes (the web image installs Chromium for the poster PDF).
+6. Check `https://rishibhargava14-shyft-web.onrender.com/s/glow-salon` and the API's `/health`. In the API logs, look for `SEED FAILED`: if it appears, the sample sites are missing.
+
+If Render adds a suffix to a service name because it was taken, update the URLs inside `render.yaml` and `.github/workflows/keepalive.yml` to match.
+
+Things to know on the free tier:
+- **Cold starts:** services sleep after about 15 minutes. `.github/workflows/keepalive.yml` pings the API and a sample site every 10 minutes. Enable Actions on the repo.
+- **Storage:** `STORAGE_BACKEND=local` writes to an ephemeral disk, so uploaded photos disappear on restart. The seeded demo is regenerated on every start, so it is unaffected. For anything real set `STORAGE_BACKEND=s3` and the `S3_*` variables.
+- **Database:** a free Render Postgres expires 30 days after creation and has no backups. Use Neon or a paid database for anything lasting.
+- **Demo data:** every start runs the idempotent seed, and a daily job tops up booking slots so the salon booking widget always has times to pick.
 
 ## Sample-site features added in the final pass
 
@@ -191,6 +245,41 @@ The E2E suite starts its own seeded API (port 8001) and web app (port 3001) in m
 - **"Checked before launch" card** on the publish screen: made-up facts (0), removed claims, section coverage, contrast.
 - **Landing page:** the testimonials were removed because they were invented; it now shows example scenarios instead.
 
+## Known limitations
+
+This is a working demo of the approach, not a production product.
+
+- **The hosted demo runs in mock mode.** The writing model, photo reading, voice transcription, Google Places and the WhatsApp channel are deterministic fakes that use the same prompts, schemas and validation as the real providers. Real providers need your own keys (`MOCK_MODE=false`, see above). The eval and Lighthouse numbers come from the default mock configuration; with a real model the FactChecker still enforces the rules, but wording quality depends on the model.
+- **Login is not real authentication in mock mode.** Any phone number works and the code is always `123456`.
+- **WhatsApp is simulated on the hosted demo.** Updates go through the in-app chat. Twilio and WhatsApp Cloud API adapters are implemented but need accounts, webhooks and keys.
+- **Voice notes** return a scripted answer in mock mode. Local `faster-whisper` is optional and not installed by default because of its size.
+- **One-page sites only.** Each blueprint recommends a single `/` page, by design for phone visitors (DECISIONS #37). Only English and Hindi (with Hinglish input) are supported.
+- **No payments, domain purchase, staff accounts, e-commerce checkout or native apps.** DECISIONS.md lists how each would be added. Orders go to WhatsApp or a call.
+- **Subdomains and custom domains need hosting work.** On Render the sites are path-based (`/s/{slug}`, `BASE_DOMAIN=path`). Wildcard DNS and on-demand TLS belong to the hosting layer.
+- **Free-tier hosting limits.** Cold starts, an ephemeral disk, a 30-day database, and Render's free web services block outbound SMTP ports (25, 465, 587), so email forwarding and the weekly digest by email will not send from there. They are logged instead.
+- **Festival calendar** (`ops/festivals.yaml`) is a checked-in file. Lunar dates need updating each year.
+
 ## Where AI tools were used
 
-Fill this in honestly before you submit: which parts Claude (or other tools) wrote, what you rejected or changed, and attach the exported chat history.
+I used AI tools throughout and kept the conversations as part of this submission. They are in [`chat-history/`](chat-history/).
+
+**Planning and decisions.** The project is spec-driven: [BUILD_SPEC.md](BUILD_SPEC.md) is the product spec, [PLAN.md](PLAN.md) maps it to phases and files, and [DECISIONS.md](DECISIONS.md) records 80 numbered decisions with the alternatives considered and why each was chosen or rejected.
+
+**Tools used**
+
+| Tool | Used for | Chat history |
+|---|---|---|
+| Claude (claude.ai) | Getting the repo onto GitHub, deploying to Render (Blueprint, Postgres, environment variables), and packaging this README and the submission | [`chat-history/01-github-and-render-deployment.md`](chat-history/01-github-and-render-deployment.md) |
+| **[FILL IN: tool(s) that wrote the application code, e.g. Claude Code, Cursor, ChatGPT]** | **[FILL IN: e.g. API, agents, site-kit, web app, tests]** | **[FILL IN: file name in `chat-history/`]** |
+
+**What I directed, changed or rejected**
+
+- **[FILL IN]** One design or code suggestion from the AI that I rejected or changed, and why.
+- **[FILL IN]** One place where I corrected the AI's output after testing it.
+- **[FILL IN]** Anything I wrote or decided by hand without AI.
+
+**Deployment problems I hit and fixed (details in the chat log)**
+
+- The repo was first pushed one folder too deep, so Render could not find `render.yaml`. I re-pushed from the project root.
+- The first Blueprint tried to create a second free Postgres database, which Render does not allow on one account. I switched to my existing database.
+- The first `render.yaml` carried the database wiring. I changed it so the database URL (it contains a password) is pasted into Render and is never committed to the repo.
