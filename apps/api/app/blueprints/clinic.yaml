@@ -1,0 +1,24 @@
+category: clinic
+label: {en: "Clinic", hi: "क्लिनिक"}
+schema_type: MedicalClinic   # Dentist when the business name / offerings say dental
+noun: {en: clinic, hi: क्लिनिक}
+required_fields: [identity.name, identity.category, location.address, contact.phone, hours.weekly, offerings, primary_goal, proof.certifications]
+recommended_pages: [{slug: "/", title: Home}]
+default_cta: call
+must_have_sections: [services_with_booking, hours_location_map, about_story]
+offerings_section: services_with_booking
+theme_bias: {calm-premium: 0.25, clean-modern: 0.3}
+order_by_goal:
+  default:  [hero, services_with_booking, about_story, owner_quote, reviews, hours_location_map, faq, contact_cta, footer]
+  calls:    [hero, hours_location_map, services_with_booking, about_story, owner_quote, reviews, faq, contact_cta, footer]
+differentiator_options:
+  - {value: explain, en: "Everything explained first", hi: "पहले सब समझाते हैं"}
+  - {value: painless, en: "Gentle, careful treatment", hi: "आराम से इलाज"}
+  - {value: kids, en: "Good with children", hi: "बच्चों के साथ अच्छे"}
+  - {value: clean, en: "Very clean clinic", hi: "बहुत साफ़ क्लिनिक"}
+  - {value: on_time, en: "On-time appointments", hi: "समय पर अपॉइंटमेंट"}
+audience_options:
+  - {value: families, en: "Families", hi: "परिवार"}
+  - {value: kids, en: "Children", hi: "बच्चे"}
+  - {value: seniors, en: "Senior citizens", hi: "बुज़ुर्ग"}
+  - {value: working, en: "Working professionals", hi: "नौकरी वाले"}

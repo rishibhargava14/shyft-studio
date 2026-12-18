@@ -1,0 +1,24 @@
+category: home_services
+label: {en: "Home services", hi: "घरेलू सेवाएँ"}
+schema_type: HomeAndConstructionBusiness   # Plumber / Electrician when the subcategory says so
+noun: {en: service, hi: सर्विस}
+required_fields: [identity.name, identity.category, contact.phone, location.service_area, offerings, primary_goal, hours.weekly]
+recommended_pages: [{slug: "/", title: Home}]
+default_cta: call
+must_have_sections: [sticky_call_bar, service_area, price_table]
+offerings_section: price_table
+call_above_fold: true
+theme_bias: {bold-local: 0.3, clean-modern: 0.2}
+order_by_goal:
+  default: [hero, service_area, price_table, owner_quote, reviews, about_story, faq, contact_cta, footer]
+  calls:   [hero, service_area, price_table, reviews, owner_quote, about_story, faq, contact_cta, footer]
+differentiator_options:
+  - {value: fast, en: "Quick to reach you", hi: "जल्दी पहुँचते हैं"}
+  - {value: upfront_price, en: "Price told before work", hi: "काम से पहले दाम"}
+  - {value: night, en: "Night & emergency visits", hi: "रात / इमरजेंसी में भी"}
+  - {value: clean_work, en: "Clean, tidy work", hi: "साफ़-सुथरा काम"}
+  - {value: experienced, en: "Experienced team", hi: "अनुभवी टीम"}
+audience_options:
+  - {value: homes, en: "Homes & flats", hi: "घर और फ़्लैट"}
+  - {value: offices, en: "Offices & shops", hi: "ऑफ़िस और दुकानें"}
+  - {value: societies, en: "Housing societies", hi: "हाउसिंग सोसायटी"}

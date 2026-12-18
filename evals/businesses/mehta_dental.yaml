@@ -1,0 +1,88 @@
+id: mehta_dental
+query: {name: "Dr. Mehta Dental Clinic", city: Jaipur}
+category: clinic
+owner_phone: "+919000000104"
+site_language: en
+
+places:
+  place_id: mock_mehta_dental
+  name: "Dr. Mehta Dental Clinic"
+  category: clinic
+  types: [dentist]
+  address: "2nd Floor, Shree Complex, C-Scheme, Jaipur 302001"
+  city: Jaipur
+  coords: {lat: 26.9124, lng: 75.7873}
+  phone: "+91 90000 00104"
+  google_maps_url: "https://maps.google.com/?cid=mock-mehta-dental"
+  rating: 4.7
+  review_count: 151
+  hours:
+    mon: [["10:00", "13:30"], ["17:00", "20:30"]]
+    tue: [["10:00", "13:30"], ["17:00", "20:30"]]
+    wed: [["10:00", "13:30"], ["17:00", "20:30"]]
+    thu: [["10:00", "13:30"], ["17:00", "20:30"]]
+    fri: [["10:00", "13:30"], ["17:00", "20:30"]]
+    sat: [["10:00", "14:00"]]
+    sun: []
+  reviews:
+    - {author: "Rohit A.", rating: 5, date: "2026-11-02", text: "Painless root canal. Dr. Mehta explained every step on the screen before starting."}
+    - {author: "Sunita B.", rating: 5, date: "2026-09-27", text: "My kids are no longer scared of the dentist."}
+    - {author: "Imran K.", rating: 4, date: "2026-08-08", text: "Clean clinic, slightly long wait in the evening."}
+  new_reviews: []
+  photos:
+    - {tag: interior, caption: "Treatment room", attribution: "Photo from Google Maps"}
+
+photos:
+  card.jpg:
+    kind: visiting_card
+    business_name: "Dr. Mehta Dental Clinic"
+    phone: "+91 90000 00104"
+    email: "appointments@mehtadental.example"
+    address: "2nd Floor, Shree Complex, C-Scheme, Jaipur"
+  clinic.jpg: {kind: interior, tags: [interior], caption: "Our treatment room"}
+
+voice_language: en
+voice_transcripts:
+  story_customer: >-
+    Many patients tell us they were scared of dentists before they came here.
+    We show every X-ray on the screen and explain the treatment before we start. Nobody is rushed in my chair.
+  story_origin: >-
+    I am a BDS and MDS in endodontics, and I opened this clinic in 2011 near my parents' home in C-Scheme.
+
+certifications: ["BDS", "MDS (Endodontics)"]
+must_haves_extra: []
+
+website:
+  url: "https://mehtadental.example"
+  html: >-
+    <html><head><title>Dr. Mehta Dental Clinic, C-Scheme Jaipur</title></head><body>
+    <h1>Dr. Mehta Dental Clinic</h1>
+    <p>Dr. Mehta started the clinic in 2011 to give families in C-Scheme a calm, unhurried dentist.</p>
+    <p>Services: Root canal treatment, Teeth cleaning, Braces and aligners, Dental implants, Kids dentistry.</p>
+    <p>Call <a href="tel:+919000000104">+91 90000 00104</a> or email
+    <a href="mailto:appointments@mehtadental.example">appointments@mehtadental.example</a></p>
+    </body></html>
+
+interview:
+  category: clinic
+  goal: calls
+  whatsapp: same
+  certifications: [BDS, MDS (Endodontics)]
+  story_customer: voice
+  story_origin: voice
+  differentiators: [explain, painless, kids]
+  audience: [families, kids]
+  tagline_pick: a
+  look_pick: a
+  look_pick_2: a
+  slider_modern: 0.6
+  slider_price: 0.6
+  site_language: en
+  photo_product: skip
+  offerings:
+    - {name: "Consultation", price: {type: exact, amount: 300}}
+    - {name: "Teeth cleaning & polishing", price: {type: exact, amount: 1200}}
+    - {name: "Root canal treatment", price: {type: range, min: 4500, max: 8000}}
+    - {name: "Braces and aligners", price: {type: on_request}}
+    - {name: "Kids dentistry", price: {type: on_request}}
+uploads: [card.jpg, clinic.jpg]

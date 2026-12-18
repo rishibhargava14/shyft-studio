@@ -1,0 +1,82 @@
+"""Environment settings (§16). Every secret comes from env; owners may override model keys in Settings."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+API_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = API_ROOT.parent.parent
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=(str(REPO_ROOT / ".env"), str(API_ROOT / ".env")), extra="ignore", case_sensitive=False
+    )
+
+    mock_mode: bool = True
+    app_secret: str = "dev-secret-change-me"
+    app_url: str = "http://localhost:3000"
+    api_url: str = "http://localhost:8000"
+    base_domain: str = "dukaan.localhost"
+    run_worker: bool = True
+    run_scheduler: bool = True  # daily nudges + weekly digest (periodic jobs in the worker)
+    log_level: str = "INFO"
+
+    database_url: str = f"sqlite:///{(API_ROOT / 'data' / 'dukaan.db').as_posix()}"
+    storage_backend: str = "local"
+    storage_dir: str = str(API_ROOT / "storage")
+    s3_endpoint: str = "http://localhost:9000"
+    s3_bucket: str = "dukaan"
+    s3_access_key: str = "minioadmin"
+    s3_secret_key: str = "minioadmin"
+
+    llm_provider: str = "mock"
+    llm_model: str = "gemini-2.5-flash"
+    gemini_api_key: str = ""
+    anthropic_api_key: str = ""
+    vision_provider: str = "mock"
+    vision_model: str = "gemini-2.5-flash"
+    stt_provider: str = "mock"
+    openai_api_key: str = ""
+    google_places_api_key: str = ""
+    unsplash_access_key: str = ""
+
+    channel_provider: str = "mock"
+    twilio_account_sid: str = ""
+    twilio_auth_token: str = ""
+    twilio_whatsapp_from: str = ""
+    whatsapp_token: str = ""
+    whatsapp_phone_number_id: str = ""
+    whatsapp_verify_token: str = ""
+    whatsapp_app_secret: str = ""
+
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = "Dukaan Sites <hello@dukaan.localhost>"
+
+    max_upload_mb: int = 10
+    max_audio_seconds: int = 90
+
+    @field_validator("database_url")
+    @classmethod
+    def _normalize_db_url(cls, v: str) -> str:
+        # Hosts like Render/Neon hand out postgres:// or postgresql:// URLs; SQLAlchemy needs the psycopg driver name.
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
+
+    @property
+    def is_sqlite(self) -> bool:
+        return self.database_url.startswith("sqlite")
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

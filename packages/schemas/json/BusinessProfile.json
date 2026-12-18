@@ -1,0 +1,1843 @@
+{
+  "$defs": {
+    "Audience": {
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "reasons": {
+          "$ref": "#/$defs/ProfileField_list_Reason__"
+        }
+      },
+      "title": "Audience",
+      "type": "object"
+    },
+    "Category": {
+      "enum": [
+        "bakery_cafe",
+        "salon_spa",
+        "home_services",
+        "clinic",
+        "tutor_coaching",
+        "other"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "Contact": {
+      "properties": {
+        "phone": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "whatsapp": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "email": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "instagram": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "google_maps_url": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "website": {
+          "$ref": "#/$defs/ProfileField_str_"
+        }
+      },
+      "title": "Contact",
+      "type": "object"
+    },
+    "Coords": {
+      "properties": {
+        "lat": {
+          "title": "Lat",
+          "type": "number"
+        },
+        "lng": {
+          "title": "Lng",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "title": "Coords",
+      "type": "object"
+    },
+    "FaqItem": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "source": {
+          "default": "answer",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question",
+        "answer"
+      ],
+      "title": "FaqItem",
+      "type": "object"
+    },
+    "Goal": {
+      "enum": [
+        "calls",
+        "whatsapp_orders",
+        "bookings",
+        "walk_ins",
+        "enquiries_form"
+      ],
+      "title": "Goal",
+      "type": "string"
+    },
+    "Hours": {
+      "properties": {
+        "weekly": {
+          "$ref": "#/$defs/ProfileField_WeeklySchedule_"
+        },
+        "exceptions": {
+          "$ref": "#/$defs/ProfileField_list_HoursException__"
+        }
+      },
+      "title": "Hours",
+      "type": "object"
+    },
+    "HoursException": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start_date": {
+          "format": "date",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "format": "date",
+          "title": "End Date",
+          "type": "string"
+        },
+        "closed": {
+          "default": true,
+          "title": "Closed",
+          "type": "boolean"
+        },
+        "ranges": {
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Ranges",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "auto_expire": {
+          "default": true,
+          "title": "Auto Expire",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "start_date",
+        "end_date"
+      ],
+      "title": "HoursException",
+      "type": "object"
+    },
+    "Identity": {
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "category": {
+          "$ref": "#/$defs/ProfileField_Category_"
+        },
+        "subcategory": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "tagline_candidates": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        },
+        "tagline": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "year_started": {
+          "$ref": "#/$defs/ProfileField_int_"
+        },
+        "owner_name": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "languages_spoken": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        }
+      },
+      "title": "Identity",
+      "type": "object"
+    },
+    "Location": {
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "city": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "coords": {
+          "$ref": "#/$defs/ProfileField_Coords_"
+        },
+        "service_area": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        },
+        "landmark_notes": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "parking_notes": {
+          "$ref": "#/$defs/ProfileField_str_"
+        }
+      },
+      "title": "Location",
+      "type": "object"
+    },
+    "Offering": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "price": {
+          "$ref": "#/$defs/Price"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "is_bestseller": {
+          "default": false,
+          "title": "Is Bestseller",
+          "type": "boolean"
+        },
+        "photo_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Photo Ids",
+          "type": "array"
+        },
+        "source": {
+          "default": "answer",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "price_confirmed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Confirmed At"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Offering",
+      "type": "object"
+    },
+    "PhotoRef": {
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "is_stock": {
+          "default": false,
+          "title": "Is Stock",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id"
+      ],
+      "title": "PhotoRef",
+      "type": "object"
+    },
+    "Price": {
+      "properties": {
+        "type": {
+          "default": "on_request",
+          "enum": [
+            "exact",
+            "range",
+            "on_request"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        },
+        "currency": {
+          "default": "INR",
+          "title": "Currency",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "title": "Price",
+      "type": "object"
+    },
+    "ProfileField_Category_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Category"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[Category]",
+      "type": "object"
+    },
+    "ProfileField_Coords_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Coords"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[Coords]",
+      "type": "object"
+    },
+    "ProfileField_Goal_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Goal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[Goal]",
+      "type": "object"
+    },
+    "ProfileField_VoiceSliders_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VoiceSliders"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[VoiceSliders]",
+      "type": "object"
+    },
+    "ProfileField_WeeklySchedule_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WeeklySchedule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[WeeklySchedule]",
+      "type": "object"
+    },
+    "ProfileField_dict_str__float__": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[dict[str, float]]",
+      "type": "object"
+    },
+    "ProfileField_float_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[float]",
+      "type": "object"
+    },
+    "ProfileField_int_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[int]",
+      "type": "object"
+    },
+    "ProfileField_list_FaqItem__": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/FaqItem"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[list[FaqItem]]",
+      "type": "object"
+    },
+    "ProfileField_list_HoursException__": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/HoursException"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[list[HoursException]]",
+      "type": "object"
+    },
+    "ProfileField_list_Offering__": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Offering"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[list[Offering]]",
+      "type": "object"
+    },
+    "ProfileField_list_PhotoRef__": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/PhotoRef"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[list[PhotoRef]]",
+      "type": "object"
+    },
+    "ProfileField_list_Quote__": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Quote"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[list[Quote]]",
+      "type": "object"
+    },
+    "ProfileField_list_Reason__": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Reason"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[list[Reason]]",
+      "type": "object"
+    },
+    "ProfileField_list_Review__": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Review"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[list[Review]]",
+      "type": "object"
+    },
+    "ProfileField_list_str__": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[list[str]]",
+      "type": "object"
+    },
+    "ProfileField_str_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "inferred",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "confirmed_by_owner": {
+          "default": false,
+          "title": "Confirmed By Owner",
+          "type": "boolean"
+        }
+      },
+      "title": "ProfileField[str]",
+      "type": "object"
+    },
+    "Proof": {
+      "properties": {
+        "reviews": {
+          "$ref": "#/$defs/ProfileField_list_Review__"
+        },
+        "rating": {
+          "$ref": "#/$defs/ProfileField_float_"
+        },
+        "review_count": {
+          "$ref": "#/$defs/ProfileField_int_"
+        },
+        "certifications": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        },
+        "years_in_business": {
+          "$ref": "#/$defs/ProfileField_int_"
+        },
+        "notable_customers": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        }
+      },
+      "title": "Proof",
+      "type": "object"
+    },
+    "Quote": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "source_kind": {
+          "default": "voice_note",
+          "enum": [
+            "voice_note",
+            "answer"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "source_id"
+      ],
+      "title": "Quote",
+      "type": "object"
+    },
+    "Reason": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "source": {
+          "default": "answer",
+          "enum": [
+            "lookup",
+            "photo_extraction",
+            "answer",
+            "voice_note",
+            "inferred",
+            "owner_edit",
+            "chat_update"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Reason",
+      "type": "object"
+    },
+    "Review": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "author": {
+          "title": "Author",
+          "type": "string"
+        },
+        "rating": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rating"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "source": {
+          "default": "google",
+          "enum": [
+            "google",
+            "owner"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "author",
+        "text"
+      ],
+      "title": "Review",
+      "type": "object"
+    },
+    "SitePreferences": {
+      "properties": {
+        "languages": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        },
+        "pages_wanted": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        },
+        "hidden_sections": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        }
+      },
+      "title": "SitePreferences",
+      "type": "object"
+    },
+    "Story": {
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "differentiators": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        },
+        "owner_quotes": {
+          "$ref": "#/$defs/ProfileField_list_Quote__"
+        }
+      },
+      "title": "Story",
+      "type": "object"
+    },
+    "TimeRange": {
+      "properties": {
+        "open": {
+          "title": "Open",
+          "type": "string"
+        },
+        "close": {
+          "title": "Close",
+          "type": "string"
+        }
+      },
+      "required": [
+        "open",
+        "close"
+      ],
+      "title": "TimeRange",
+      "type": "object"
+    },
+    "Visual": {
+      "properties": {
+        "logo_asset_id": {
+          "$ref": "#/$defs/ProfileField_str_"
+        },
+        "brand_colors": {
+          "$ref": "#/$defs/ProfileField_list_str__"
+        },
+        "photos": {
+          "$ref": "#/$defs/ProfileField_list_PhotoRef__"
+        },
+        "theme_family_pref": {
+          "$ref": "#/$defs/ProfileField_dict_str__float__"
+        }
+      },
+      "title": "Visual",
+      "type": "object"
+    },
+    "Voice": {
+      "properties": {
+        "sliders": {
+          "$ref": "#/$defs/ProfileField_VoiceSliders_"
+        },
+        "tagline_style": {
+          "$ref": "#/$defs/ProfileField_str_"
+        }
+      },
+      "title": "Voice",
+      "type": "object"
+    },
+    "VoiceSliders": {
+      "description": "0.0 = left pole, 1.0 = right pole.",
+      "properties": {
+        "warm_formal": {
+          "default": 0.5,
+          "title": "Warm Formal",
+          "type": "number"
+        },
+        "playful_serious": {
+          "default": 0.5,
+          "title": "Playful Serious",
+          "type": "number"
+        },
+        "traditional_modern": {
+          "default": 0.5,
+          "title": "Traditional Modern",
+          "type": "number"
+        },
+        "budget_premium": {
+          "default": 0.5,
+          "title": "Budget Premium",
+          "type": "number"
+        }
+      },
+      "title": "VoiceSliders",
+      "type": "object"
+    },
+    "WeeklySchedule": {
+      "properties": {
+        "mon": {
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Mon",
+          "type": "array"
+        },
+        "tue": {
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Tue",
+          "type": "array"
+        },
+        "wed": {
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Wed",
+          "type": "array"
+        },
+        "thu": {
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Thu",
+          "type": "array"
+        },
+        "fri": {
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Fri",
+          "type": "array"
+        },
+        "sat": {
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Sat",
+          "type": "array"
+        },
+        "sun": {
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Sun",
+          "type": "array"
+        }
+      },
+      "title": "WeeklySchedule",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "identity": {
+      "$ref": "#/$defs/Identity"
+    },
+    "location": {
+      "$ref": "#/$defs/Location"
+    },
+    "contact": {
+      "$ref": "#/$defs/Contact"
+    },
+    "hours": {
+      "$ref": "#/$defs/Hours"
+    },
+    "offerings": {
+      "$ref": "#/$defs/ProfileField_list_Offering__"
+    },
+    "primary_goal": {
+      "$ref": "#/$defs/ProfileField_Goal_"
+    },
+    "secondary_goal": {
+      "$ref": "#/$defs/ProfileField_Goal_"
+    },
+    "audience": {
+      "$ref": "#/$defs/Audience"
+    },
+    "story": {
+      "$ref": "#/$defs/Story"
+    },
+    "voice": {
+      "$ref": "#/$defs/Voice"
+    },
+    "visual": {
+      "$ref": "#/$defs/Visual"
+    },
+    "proof": {
+      "$ref": "#/$defs/Proof"
+    },
+    "faq": {
+      "$ref": "#/$defs/ProfileField_list_FaqItem__"
+    },
+    "site_preferences": {
+      "$ref": "#/$defs/SitePreferences"
+    }
+  },
+  "title": "BusinessProfile",
+  "type": "object"
+}

@@ -1,0 +1,68 @@
+id: bright_minds
+query: {name: "Bright Minds Tutorials", city: Lucknow}
+category: tutor_coaching
+owner_phone: "+919000000105"
+site_language: en
+
+places:
+  place_id: mock_bright_minds
+  name: "Bright Minds Tutorials"
+  category: tutor_coaching
+  types: [school]
+  address: "B-112, Sector C, Aliganj, Lucknow 226024"
+  city: Lucknow
+  coords: {lat: 26.8889, lng: 80.9427}
+  phone: "+91 90000 00105"
+  google_maps_url: "https://maps.google.com/?cid=mock-bright-minds"
+  rating: 4.9
+  review_count: 64
+  hours:
+    mon: [["15:00", "20:00"]]
+    tue: [["15:00", "20:00"]]
+    wed: [["15:00", "20:00"]]
+    thu: [["15:00", "20:00"]]
+    fri: [["15:00", "20:00"]]
+    sat: [["10:00", "18:00"]]
+    sun: []
+  reviews:
+    - {author: "Anjali Srivastava", rating: 5, date: "2026-10-20", text: "My son's maths marks went from 58 to 86 in one year. Sir sends a progress note every Saturday."}
+    - {author: "Deepak M.", rating: 5, date: "2026-07-11", text: "Small batches, every child gets attention."}
+  new_reviews: []
+  photos: []
+
+photos:
+  timetable.jpg:
+    kind: rate_card
+    business_name: "Bright Minds Tutorials"
+    items:
+      - {name: "Class 6–8 Maths & Science (monthly)", price: 1800, category: Middle school}
+      - {name: "Class 9–10 Maths & Science (monthly)", price: 2500, category: Board prep}
+      - {name: "Class 11–12 Physics / Maths (monthly)", price: 3500, category: Senior secondary}
+  classroom.jpg: {kind: interior, tags: [interior], caption: "Our classroom"}
+
+voice_language: en
+voice_transcripts:
+  story_customer: >-
+    I keep batches of only twelve students so no child gets left behind.
+    Every Saturday parents get a short progress note on WhatsApp. Many of my old students now send their younger brothers and sisters.
+  story_origin: >-
+    I taught in a school for ten years and started these tutorials in 2015 from my own home in Aliganj.
+
+must_haves_extra: []
+
+interview:
+  category: tutor_coaching
+  goal: enquiries_form
+  whatsapp: same
+  story_customer: voice
+  story_origin: voice
+  differentiators: [small_batches, progress, experienced]
+  audience: [middle, board, senior]
+  tagline_pick: b
+  look_pick: a
+  look_pick_2: a
+  slider_modern: 0.65
+  site_language: en
+  photo_product: skip
+  photo_storefront: skip
+uploads: [timetable.jpg, classroom.jpg]

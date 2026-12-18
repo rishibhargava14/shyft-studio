@@ -1,0 +1,90 @@
+id: sharmas_bakery
+query: {name: "Sharma's Bakery", city: Indore}
+category: bakery_cafe
+owner_phone: "+919000000101"
+site_language: en
+
+places:
+  place_id: mock_sharmas_bakery
+  name: "Sharma's Bakery"
+  category: bakery_cafe
+  types: [bakery, cafe]
+  address: "14, Chhappan Dukan Road, New Palasia, Indore 452001"
+  city: Indore
+  coords: {lat: 22.7244, lng: 75.8839}
+  phone: "+91 90000 00101"
+  google_maps_url: "https://maps.google.com/?cid=mock-sharmas-bakery"
+  rating: 4.6
+  review_count: 418
+  hours:
+    mon: [["08:00", "22:00"]]
+    tue: [["08:00", "22:00"]]
+    wed: [["08:00", "22:00"]]
+    thu: [["08:00", "22:00"]]
+    fri: [["08:00", "22:00"]]
+    sat: [["08:00", "22:30"]]
+    sun: [["09:00", "22:30"]]
+  reviews:
+    - {author: "Ritika J.", rating: 5, date: "2026-10-02", text: "Ordered a pineapple cake for my mother's birthday on WhatsApp and it was ready in two hours. Soft and not too sweet."}
+    - {author: "Aman Verma", rating: 5, date: "2026-09-14", text: "The jeera biscuits taste exactly like the ones my nani used to buy. Always fresh."}
+    - {author: "Sneha P.", rating: 4, date: "2026-08-21", text: "Good eggless options. The shop gets crowded in the evening but service is quick."}
+  new_reviews:
+    - {author: "Kunal S.", rating: 5, date: "2026-12-05", text: "Best rusk in Palasia, we buy every week."}
+    - {author: "Meera D.", rating: 5, date: "2026-12-09", text: "Custom photo cake for my son's birthday came out beautiful."}
+    - {author: "Harsh T.", rating: 4, date: "2026-12-12", text: "Plum cake for Christmas is back, loved it."}
+  photos:
+    - {tag: storefront, caption: "Sharma's Bakery shop front", attribution: "Photo from Google Maps"}
+
+photos:
+  menu.jpg:
+    kind: menu
+    business_name: "Sharma's Bakery"
+    items:
+      - {name: "Pineapple Cake (1 kg)", price: 650, category: Cakes}
+      - {name: "Black Forest Cake (1 kg)", price: 700, category: Cakes}
+      - {name: "Eggless Chocolate Truffle (1 kg)", price: 850, category: Cakes}
+      - {name: "Custom Photo Cake (1 kg)", price: 1100, price_max: 1600, category: Cakes}
+      - {name: "Jeera Biscuits (500 g)", price: 160, category: Biscuits}
+      - {name: "Milk Rusk (400 g)", price: 90, category: Biscuits}
+      - {name: "Veg Puff", price: 25, category: Snacks}
+  storefront.jpg: {kind: storefront, tags: [storefront], caption: "Our shop on Chhappan Dukan Road"}
+  cake.jpg: {kind: product, tags: [product], caption: "Pineapple cake"}
+  card.jpg:
+    kind: visiting_card
+    business_name: "Sharma's Bakery"
+    phone: "+91 90000 00101"
+    email: "orders@sharmasbakery.example"
+    address: "14, Chhappan Dukan Road, New Palasia, Indore"
+    instagram: "@sharmasbakeryindore"
+
+voice_language: en
+voice_transcripts:
+  story_customer: >-
+    My father started this bakery in 1987 with one oven and a bicycle for deliveries.
+    We still bake everything fresh every morning, nothing from yesterday goes on the shelf.
+    One lady ordered her wedding cake from us and now she orders her daughter's birthday cakes here.
+    Honestly our customers don't come for fancy cakes, they come because it tastes like home.
+  story_origin: >-
+    My father started this bakery in 1987 with one oven and a bicycle for deliveries.
+    Now my wife and I run it, and our jeera biscuits are still his recipe.
+
+must_haves_extra: [owner_quote]
+
+# Scripted interview. Unlisted questions: confirm what we already found (prefill) or skip.
+interview:
+  category: bakery_cafe
+  goal: whatsapp_orders
+  whatsapp: same
+  story_customer: voice
+  story_origin: voice
+  differentiators: [fresh_daily, custom_cakes, eggless, family_recipes]
+  audience: [families, party_orders]
+  tagline_pick: a
+  look_pick: a
+  look_pick_2: a
+  slider_modern: 0.3
+  site_language: en
+  delivery: "yes"
+  photo_product: photo:cake.jpg
+  bestsellers: first:2
+uploads: [menu.jpg, card.jpg]

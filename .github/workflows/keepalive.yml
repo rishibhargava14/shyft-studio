@@ -1,0 +1,13 @@
+# Render's free tier sleeps after 15 minutes idle; the first visit then waits ~50s and sample sites,
+# forms and bookings look broken. Ping both services every 10 minutes so reviewers never hit a cold start.
+name: keep-alive
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -m 90 https://rishibhargava14-shyft-api.onrender.com/health || true
+          curl -fsS -m 90 https://rishibhargava14-shyft-web.onrender.com/s/glow-salon -o /dev/null || true

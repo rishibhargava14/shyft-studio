@@ -1,0 +1,28 @@
+# Fallback mock data for businesses that are not golden fixtures (MOCK_MODE only).
+category_keywords:
+  bakery_cafe: [bakery, bakers, cake, cafe, café, chai, coffee, sweets, mithai, patisserie, dhaba, restaurant, kitchen]
+  salon_spa: [salon, spa, parlour, parlor, beauty, hair, nails, barber, makeup]
+  home_services: [plumb, electric, repair, ac , a/c, carpent, pest, clean, fix, painter, appliance]
+  clinic: [clinic, dental, dentist, doctor, dr., physio, hospital, health, eye, skin, derma]
+  tutor_coaching: [tutor, tuition, coaching, classes, academy, institute, tutorials, school, learning]
+
+transcripts:
+  bakery_cafe: >-
+    We started this place because my mother's recipes deserved more than our family table.
+    Every morning we bake fresh, nothing is kept overnight. People come back for the cakes,
+    and honestly the regulars feel like family now.
+  salon_spa: >-
+    I trained for years before opening my own salon. Hygiene is something we never compromise on,
+    every tool is sterilised after each client. Most ladies come to us before weddings and festivals.
+  home_services: >-
+    Most of my calls come at night when something suddenly leaks. We reach within one hour in our area
+    and we tell the price before starting the work, no surprises.
+  clinic: >-
+    Patients tell us they were scared of the dentist before coming here. We explain everything before
+    treatment and we never rush anyone.
+  tutor_coaching: >-
+    I teach small batches so no child gets left behind. Parents like that I send a weekly progress
+    note, and many of my old students now send their younger siblings.
+  other: >-
+    We have been serving our neighbourhood for many years. People trust us because we are honest
+    and we treat every customer like a guest.

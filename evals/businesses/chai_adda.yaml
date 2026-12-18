@@ -1,0 +1,74 @@
+id: chai_adda
+query: {name: "Chai Adda Café", city: Delhi}
+category: bakery_cafe
+owner_phone: "+919000000106"
+site_language: hi
+
+places:
+  place_id: mock_chai_adda
+  name: "Chai Adda Café"
+  category: bakery_cafe
+  types: [cafe]
+  address: "Shop 21, Main Market, Lajpat Nagar II, New Delhi 110024"
+  city: Delhi
+  coords: {lat: 28.5677, lng: 77.2433}
+  phone: "+91 90000 00106"
+  google_maps_url: "https://maps.google.com/?cid=mock-chai-adda"
+  rating: 4.4
+  review_count: 322
+  hours:
+    mon: [["07:00", "23:00"]]
+    tue: [["07:00", "23:00"]]
+    wed: [["07:00", "23:00"]]
+    thu: [["07:00", "23:00"]]
+    fri: [["07:00", "23:00"]]
+    sat: [["07:00", "23:30"]]
+    sun: [["07:00", "23:30"]]
+  reviews:
+    - {author: "Saurabh", rating: 5, date: "2026-11-20", text: "Kulhad chai and bun maska after college is a ritual now."}
+    - {author: "Ishita R.", rating: 4, date: "2026-10-30", text: "Cutting chai is just 20 rupees and the masala maggi is great."}
+  new_reviews: []
+  photos:
+    - {tag: storefront, caption: "Chai Adda counter", attribution: "Photo from Google Maps"}
+
+photos:
+  menu.jpg:
+    kind: menu
+    business_name: "Chai Adda Café"
+    items:
+      - {name: "Cutting Chai", price: 20, category: Chai}
+      - {name: "Kulhad Masala Chai", price: 40, category: Chai}
+      - {name: "Bun Maska", price: 50, category: Snacks}
+      - {name: "Masala Maggi", price: 80, category: Snacks}
+      - {name: "Aloo Samosa (2 pcs)", price: 40, category: Snacks}
+  counter.jpg: {kind: storefront, tags: [storefront], caption: "Our counter"}
+
+voice_language: hi
+voice_transcripts:
+  story_customer: >-
+    Humare yahan college ke bachche roz shaam ko aate hain, kulhad chai aur bun maska ke liye.
+    Chai hum har baar fresh banate hain, pehle se bana ke nahi rakhte. Log kehte hain yahan ghar jaisa lagta hai.
+  story_origin: >-
+    Maine 2019 mein yeh adda shuru kiya tha. Papa ki chai ki tapri thi, wahi recipe aaj bhi chalti hai.
+
+must_haves_extra: []
+
+interview:
+  category: bakery_cafe
+  goal: walk_ins
+  whatsapp: same
+  story_customer: voice
+  story_origin: voice
+  differentiators: [fresh_daily, fair_prices]
+  audience: [students, office]
+  tagline_pick: a
+  look_pick: a
+  look_pick_2: b
+  slider_modern: 0.5
+  slider_price: 0.15
+  site_language: hi
+  delivery: "no"
+  landmark: "Lajpat Nagar metro gate 3 ke saamne"
+  photo_product: skip
+  bestsellers: first:2
+uploads: [menu.jpg, counter.jpg]

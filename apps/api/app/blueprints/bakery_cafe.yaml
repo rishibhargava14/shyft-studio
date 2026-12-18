@@ -1,0 +1,27 @@
+category: bakery_cafe
+label: {en: "Bakery / Café", hi: "बेकरी / कैफ़े"}
+schema_type: Bakery            # CafeOrCoffeeShop when subcategory mentions cafe/chai/coffee
+noun: {en: bakery, hi: बेकरी}
+required_fields: [identity.name, identity.category, location.address, contact.phone, hours.weekly, offerings, primary_goal]
+recommended_pages: [{slug: "/", title: Home}]
+default_cta: whatsapp
+must_have_sections: [menu_list, hours_location_map]
+offerings_section: menu_list
+theme_bias: {warm-artisan: 0.3, bold-local: 0.15}
+order_by_goal:
+  default:        [hero, owner_quote, menu_list, about_story, gallery, reviews, hours_location_map, faq, contact_cta, footer]
+  walk_ins:       [hero, hours_location_map, menu_list, owner_quote, gallery, about_story, reviews, faq, contact_cta, footer]
+  whatsapp_orders: [hero, menu_list, owner_quote, gallery, about_story, reviews, hours_location_map, faq, contact_cta, footer]
+  calls:          [hero, menu_list, hours_location_map, owner_quote, about_story, reviews, gallery, faq, contact_cta, footer]
+differentiator_options:
+  - {value: fresh_daily, en: "Fresh every day", hi: "रोज़ ताज़ा"}
+  - {value: custom_cakes, en: "Custom cakes", hi: "कस्टम केक"}
+  - {value: eggless, en: "Eggless options", hi: "बिना अंडे के विकल्प"}
+  - {value: home_delivery, en: "Home delivery", hi: "होम डिलीवरी"}
+  - {value: family_recipes, en: "Family recipes", hi: "घर की रेसिपी"}
+  - {value: fair_prices, en: "Fair prices", hi: "सही दाम"}
+audience_options:
+  - {value: families, en: "Families", hi: "परिवार"}
+  - {value: students, en: "College students", hi: "कॉलेज के छात्र"}
+  - {value: office, en: "Office-goers", hi: "ऑफ़िस वाले"}
+  - {value: party_orders, en: "People ordering for parties", hi: "पार्टी के ऑर्डर"}

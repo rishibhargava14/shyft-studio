@@ -1,0 +1,25 @@
+category: salon_spa
+label: {en: "Salon / Spa", hi: "सैलून / स्पा"}
+schema_type: BeautySalon
+noun: {en: salon, hi: सैलून}
+required_fields: [identity.name, identity.category, location.address, contact.phone, hours.weekly, offerings, primary_goal]
+recommended_pages: [{slug: "/", title: Home}]
+default_cta: booking
+must_have_sections: [services_with_booking, hours_location_map]
+offerings_section: services_with_booking
+theme_bias: {calm-premium: 0.3, clean-modern: 0.15}
+order_by_goal:
+  default:  [hero, services_with_booking, owner_quote, gallery, reviews, about_story, hours_location_map, faq, contact_cta, footer]
+  walk_ins: [hero, hours_location_map, services_with_booking, owner_quote, gallery, reviews, about_story, faq, contact_cta, footer]
+  calls:    [hero, services_with_booking, reviews, owner_quote, gallery, about_story, hours_location_map, faq, contact_cta, footer]
+differentiator_options:
+  - {value: hygiene, en: "Strict hygiene", hi: "पूरी साफ़-सफ़ाई"}
+  - {value: bridal, en: "Bridal specialists", hi: "ब्राइडल स्पेशलिस्ट"}
+  - {value: trained_staff, en: "Trained staff", hi: "ट्रेंड स्टाफ़"}
+  - {value: listen, en: "We listen first", hi: "पहले आपकी सुनते हैं"}
+  - {value: products, en: "Good-quality products", hi: "अच्छे प्रोडक्ट"}
+audience_options:
+  - {value: women, en: "Women", hi: "महिलाएँ"}
+  - {value: men, en: "Men", hi: "पुरुष"}
+  - {value: brides, en: "Brides & weddings", hi: "दुल्हन और शादियाँ"}
+  - {value: working, en: "Working professionals", hi: "नौकरी वाले"}

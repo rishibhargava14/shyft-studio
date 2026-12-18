@@ -1,0 +1,24 @@
+{
+  "name": "dukaan-sites",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "demo": "node scripts/setup.mjs && node scripts/py.mjs -m app.seed && node scripts/dev.mjs",
+    "seed": "node scripts/py.mjs -m app.seed",
+    "migrate": "node scripts/py.mjs -m app.migrate",
+    "gen:types": "node scripts/py.mjs scripts/gen_schemas.py && pnpm --filter @dukaan/schemas build",
+    "test:api": "node scripts/py.mjs -m pytest -q",
+    "test:web": "pnpm -r --if-present test",
+    "e2e": "pnpm --filter web e2e",
+    "eval": "node scripts/py.mjs -m evals.run",
+    "lint": "node scripts/py.mjs -m ruff check app tests ../../evals && pnpm -r --if-present typecheck",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "ci": "node scripts/ci.mjs"
+  },
+  "devDependencies": {
+    "lighthouse": "^12",
+    "typescript": "^5.6.3"
+  }
+}

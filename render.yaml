@@ -1,0 +1,57 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo.
+# Creates a free Postgres database + the API + the web app, all in one region, and wires them together.
+databases:
+  - name: shyft-db
+    plan: free
+    region: oregon
+    databaseName: shyft
+    user: shyft
+    ipAllowList: []   # internal connections only (API -> DB), nothing public
+
+services:
+  - type: web
+    name: rishibhargava14-shyft-api
+    runtime: docker
+    region: oregon
+    dockerfilePath: ./infra/api.Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shyft-db
+          property: connectionString
+      - key: APP_SECRET
+        generateValue: true
+      - key: MOCK_MODE
+        value: "true"
+      - key: APP_URL
+        value: https://rishibhargava14-shyft-web.onrender.com
+      - key: API_URL
+        value: https://rishibhargava14-shyft-api.onrender.com
+      - key: BASE_DOMAIN
+        value: path
+      - key: RUN_WORKER
+        value: "true"
+      - key: RUN_SCHEDULER
+        value: "true"
+      - key: STORAGE_BACKEND
+        value: local
+
+  - type: web
+    name: rishibhargava14-shyft-web
+    runtime: docker
+    region: oregon
+    dockerfilePath: ./infra/web.Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://rishibhargava14-shyft-api.onrender.com
+      - key: API_URL
+        value: https://rishibhargava14-shyft-api.onrender.com
+      - key: BASE_DOMAIN
+        value: path
+      - key: APP_URL
+        value: https://rishibhargava14-shyft-web.onrender.com

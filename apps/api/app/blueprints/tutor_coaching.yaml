@@ -1,0 +1,24 @@
+category: tutor_coaching
+label: {en: "Tutor / Coaching", hi: "ट्यूशन / कोचिंग"}
+schema_type: EducationalOrganization
+noun: {en: classes, hi: क्लासेस}
+required_fields: [identity.name, identity.category, location.address, contact.phone, offerings, primary_goal, audience.description]
+recommended_pages: [{slug: "/", title: Home}]
+default_cta: form
+must_have_sections: [price_table, about_story, contact_cta]
+offerings_section: price_table
+theme_bias: {clean-modern: 0.3, bold-local: 0.1}
+order_by_goal:
+  default:        [hero, about_story, price_table, owner_quote, reviews, hours_location_map, faq, contact_cta, footer]
+  enquiries_form: [hero, price_table, about_story, owner_quote, reviews, contact_cta, hours_location_map, faq, footer]
+differentiator_options:
+  - {value: small_batches, en: "Small batches", hi: "छोटे बैच"}
+  - {value: progress, en: "Regular progress updates", hi: "नियमित प्रोग्रेस रिपोर्ट"}
+  - {value: experienced, en: "Experienced teacher", hi: "अनुभवी शिक्षक"}
+  - {value: doubt, en: "Doubt sessions", hi: "डाउट सेशन"}
+  - {value: results, en: "Board exam focus", hi: "बोर्ड परीक्षा पर ध्यान"}
+audience_options:
+  - {value: middle, en: "Class 6–8", hi: "कक्षा 6–8"}
+  - {value: board, en: "Class 9–10", hi: "कक्षा 9–10"}
+  - {value: senior, en: "Class 11–12", hi: "कक्षा 11–12"}
+  - {value: competitive, en: "Competitive exams", hi: "प्रतियोगी परीक्षा"}

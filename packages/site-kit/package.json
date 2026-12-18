@@ -1,0 +1,35 @@
+{
+  "name": "@dukaan/site-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixtures": "./src/fixtures.ts",
+    "./document": "./src/document.tsx",
+    "./site-kit.css": "./src/site-kit.css",
+    "./runtime": "./src/runtime.js",
+    "./shell": "./src/shell.ts",
+    "./launch": "./src/launch.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@dukaan/schemas": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

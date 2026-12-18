@@ -1,0 +1,26 @@
+# Festivals and public holidays that commonly change opening hours. Lunar-calendar dates move every year:
+# check and extend this list yearly (dates below are the commonly observed all-India dates).
+- {name: "New Year's Day", hi: "नया साल", date: 2026-01-01}
+- {name: Makar Sankranti, hi: मकर संक्रांति, date: 2026-01-14}
+- {name: Republic Day, hi: गणतंत्र दिवस, date: 2026-01-26}
+- {name: Holi, hi: होली, date: 2026-03-04}
+- {name: Eid al-Fitr, hi: ईद, date: 2026-03-21}
+- {name: Independence Day, hi: स्वतंत्रता दिवस, date: 2026-08-15}
+- {name: Raksha Bandhan, hi: रक्षाबंधन, date: 2026-08-28}
+- {name: Janmashtami, hi: जन्माष्टमी, date: 2026-09-04}
+- {name: Ganesh Chaturthi, hi: गणेश चतुर्थी, date: 2026-09-14}
+- {name: Dussehra, hi: दशहरा, date: 2026-10-20}
+- {name: Diwali, hi: दिवाली, date: 2026-11-08}
+- {name: Christmas, hi: क्रिसमस, date: 2026-12-25}
+- {name: "New Year's Day", hi: "नया साल", date: 2027-01-01}
+- {name: Makar Sankranti, hi: मकर संक्रांति, date: 2027-01-14}
+- {name: Republic Day, hi: गणतंत्र दिवस, date: 2027-01-26}
+- {name: Eid al-Fitr, hi: ईद, date: 2027-03-10}
+- {name: Holi, hi: होली, date: 2027-03-22}
+- {name: Independence Day, hi: स्वतंत्रता दिवस, date: 2027-08-15}
+- {name: Raksha Bandhan, hi: रक्षाबंधन, date: 2027-08-17}
+- {name: Janmashtami, hi: जन्माष्टमी, date: 2027-08-25}
+- {name: Ganesh Chaturthi, hi: गणेश चतुर्थी, date: 2027-09-04}
+- {name: Dussehra, hi: दशहरा, date: 2027-10-09}
+- {name: Diwali, hi: दिवाली, date: 2027-10-29}
+- {name: Christmas, hi: क्रिसमस, date: 2027-12-25}

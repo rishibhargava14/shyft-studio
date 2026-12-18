@@ -1,0 +1,273 @@
+# Question bank (§5.1). Targets are profile field paths, or `session:<key>` for signals kept on the interview
+# session (taste rounds, photos asked for). Score = importance × (1 − min_confidence(targets)) − skip penalty.
+# Options for chips that depend on the category (differentiators, audience) come from the blueprint.
+
+- id: category
+  targets: [identity.category]
+  format: chips_single
+  importance: 5
+  parser: set_value
+  copy:
+    title: {en: "What kind of business is it?", hi: "आपका बिज़नेस किस तरह का है?"}
+  options:
+    - {value: bakery_cafe, label: {en: "Bakery / Café", hi: "बेकरी / कैफ़े"}}
+    - {value: salon_spa, label: {en: "Salon / Spa", hi: "सैलून / स्पा"}}
+    - {value: home_services, label: {en: "Plumber / Electrician / Repairs", hi: "प्लंबर / इलेक्ट्रीशियन / रिपेयर"}}
+    - {value: clinic, label: {en: "Clinic / Doctor", hi: "क्लिनिक / डॉक्टर"}}
+    - {value: tutor_coaching, label: {en: "Tuition / Coaching", hi: "ट्यूशन / कोचिंग"}}
+    - {value: other, label: {en: "Something else", hi: "कुछ और"}}
+
+- id: goal
+  targets: [primary_goal]
+  format: chips_single
+  importance: 5
+  parser: set_value
+  copy:
+    title: {en: "How do most customers reach you?", hi: "ज़्यादातर ग्राहक आप तक कैसे पहुँचते हैं?"}
+    help: {en: "We'll make this the big button on your site.", hi: "यही आपकी साइट का सबसे बड़ा बटन होगा।"}
+  options:
+    - {value: calls, label: {en: "📞 They call", hi: "📞 फ़ोन करते हैं"}}
+    - {value: whatsapp_orders, label: {en: "💬 WhatsApp", hi: "💬 WhatsApp"}}
+    - {value: walk_ins, label: {en: "🚶 They walk in", hi: "🚶 सीधे दुकान आते हैं"}}
+    - {value: bookings, label: {en: "📅 They book a time", hi: "📅 समय बुक करते हैं"}}
+    - {value: enquiries_form, label: {en: "📝 They send an enquiry", hi: "📝 पूछताछ भेजते हैं"}}
+
+- id: phone
+  targets: [contact.phone]
+  format: voice_or_text
+  importance: 5
+  parser: phone
+  copy:
+    title: {en: "Which number should customers call?", hi: "ग्राहक किस नंबर पर फ़ोन करें?"}
+    input: {en: tel, hi: tel}
+
+- id: whatsapp
+  targets: [contact.whatsapp]
+  format: chips_single
+  importance: 3
+  depends_on: [{path: contact.phone, empty: false}]
+  parser: whatsapp_same
+  copy:
+    title: {en: "Is {phone} also on WhatsApp?", hi: "क्या {phone} पर WhatsApp भी है?"}
+  options:
+    - {value: same, label: {en: "Yes, same number", hi: "हाँ, यही नंबर"}}
+    - {value: none, label: {en: "No WhatsApp for business", hi: "बिज़नेस के लिए WhatsApp नहीं"}}
+
+- id: address
+  targets: [location.address]
+  format: voice_or_text
+  importance: 4
+  applies_to: [bakery_cafe, salon_spa, clinic, tutor_coaching, other]
+  parser: text
+  copy:
+    title: {en: "Where are you? Shop number, street and area.", hi: "आप कहाँ हैं? दुकान नंबर, गली और इलाका।"}
+
+- id: service_area
+  targets: [location.service_area]
+  format: list_builder
+  importance: 5
+  applies_to: [home_services]
+  parser: list_strings
+  copy:
+    title: {en: "Which areas do you go to?", hi: "आप किन इलाकों में जाते हैं?"}
+    help: {en: "Add each area or locality.", hi: "हर इलाका अलग से जोड़ें।"}
+    item: {en: area, hi: इलाका}
+
+- id: hours
+  targets: [hours.weekly]
+  format: hours_picker
+  importance: 4
+  parser: hours
+  copy:
+    title: {en: "When are you open?", hi: "आप कब खुले रहते हैं?"}
+
+- id: offerings
+  targets: [offerings]
+  format: list_builder
+  importance: 5
+  parser: offerings
+  copy:
+    title: {en: "What do you sell, and for how much?", hi: "आप क्या बेचते हैं, और कितने में?"}
+    help: {en: "Not sure of a price? Choose 'On request' — we'll never guess.", hi: "दाम पक्का नहीं? 'पूछने पर' चुनें — हम अंदाज़ा नहीं लगाएँगे।"}
+    item: {en: offering, hi: आइटम}
+
+- id: bestsellers
+  targets: ["session:bestsellers"]
+  format: chips_multi
+  importance: 3
+  depends_on: [{path: offerings, empty: false}]
+  parser: bestsellers
+  copy:
+    title: {en: "Which ones do people ask for the most?", hi: "लोग सबसे ज़्यादा क्या माँगते हैं?"}
+
+- id: story_customer
+  targets: [story.owner_quotes, audience.reasons]
+  format: voice_or_text
+  importance: 5
+  kind: story
+  parser: voice_story
+  similar_to: [story_origin]
+  copy:
+    title: {en: "Tell me about a customer who loved what you do.", hi: "किसी ऐसे ग्राहक के बारे में बताइए जिसे आपका काम बहुत पसंद आया।"}
+    help: {en: "Just talk, like you would to a friend. Hindi, English or both.", hi: "बस ऐसे बोलिए जैसे दोस्त से बात कर रहे हों। हिंदी, English या दोनों।"}
+
+- id: story_origin
+  targets: [story.origin, identity.year_started]
+  format: voice_or_text
+  importance: 3
+  kind: story
+  parser: voice_story
+  similar_to: [story_customer]
+  copy:
+    title: {en: "How did it all start?", hi: "यह सब कैसे शुरू हुआ?"}
+    help: {en: "Who started it, and when?", hi: "किसने शुरू किया, और कब?"}
+
+- id: differentiators
+  targets: [story.differentiators]
+  format: chips_multi
+  importance: 4
+  parser: differentiators
+  copy:
+    title: {en: "What do customers love most about you?", hi: "ग्राहकों को आपकी कौन सी बात सबसे ज़्यादा पसंद है?"}
+    help: {en: "Pick all that are true.", hi: "जो सच हैं, सब चुनें।"}
+
+- id: audience
+  targets: [audience.description]
+  format: chips_multi
+  importance: 3
+  parser: audience
+  copy:
+    title: {en: "Who are most of your customers?", hi: "आपके ज़्यादातर ग्राहक कौन हैं?"}
+
+- id: look_pick
+  targets: ["session:look_1"]
+  format: this_or_that
+  importance: 4
+  kind: taste
+  parser: theme_tot
+  copy:
+    title: {en: "Which look feels more like your shop?", hi: "कौन सा लुक आपकी दुकान जैसा लगता है?"}
+
+- id: tagline_pick
+  targets: [voice.tagline_style]
+  format: this_or_that
+  importance: 4
+  kind: taste
+  parser: tagline_tot
+  copy:
+    title: {en: "Which line feels more like you?", hi: "कौन सी लाइन आपके जैसी लगती है?"}
+
+- id: look_pick_2
+  targets: ["session:look_2"]
+  format: this_or_that
+  importance: 2
+  kind: taste
+  depends_on: [{path: "session:look_1", empty: false}]
+  parser: theme_tot
+  copy:
+    title: {en: "One more — which of these two?", hi: "एक और — इन दोनों में से कौन सा?"}
+
+- id: slider_modern
+  targets: ["session:slider_tm"]
+  format: slider
+  importance: 3
+  kind: taste
+  parser: slider
+  copy:
+    title: {en: "Is your shop more traditional or more modern?", hi: "आपकी दुकान पारंपरिक है या मॉडर्न?"}
+    left: {en: Traditional, hi: पारंपरिक}
+    right: {en: Modern, hi: मॉडर्न}
+  options:
+    - {value: traditional_modern, label: {en: "", hi: ""}}
+
+- id: slider_price
+  targets: ["session:slider_bp"]
+  format: slider
+  importance: 2
+  kind: taste
+  parser: slider
+  copy:
+    title: {en: "How do customers see your prices?", hi: "ग्राहक आपके दामों को कैसे देखते हैं?"}
+    left: {en: Pocket-friendly, hi: किफ़ायती}
+    right: {en: Premium, hi: प्रीमियम}
+  options:
+    - {value: budget_premium, label: {en: "", hi: ""}}
+
+- id: photo_product
+  targets: ["session:photo_product"]
+  format: photo_request
+  importance: 3
+  kind: visual
+  depends_on: [{path: "visual.photos", missing_tag: product}]
+  parser: photo
+  copy:
+    title: {en: "Got a photo of your best-selling item?", hi: "आपकी सबसे ज़्यादा बिकने वाली चीज़ की फ़ोटो है?"}
+    help: {en: "A phone photo in daylight is perfect.", hi: "दिन की रोशनी में फ़ोन से ली फ़ोटो बढ़िया है।"}
+    tag: {en: product, hi: product}
+
+- id: photo_storefront
+  targets: ["session:photo_storefront"]
+  format: photo_request
+  importance: 2
+  kind: visual
+  applies_to: [bakery_cafe, salon_spa, clinic, tutor_coaching, other]
+  depends_on: [{path: "visual.photos", missing_tag: storefront}]
+  parser: photo
+  copy:
+    title: {en: "And a photo of your shop from outside?", hi: "और बाहर से आपकी दुकान की एक फ़ोटो?"}
+    help: {en: "It helps people find you.", hi: "इससे लोग आपको आसानी से ढूंढ पाते हैं।"}
+    tag: {en: storefront, hi: storefront}
+
+- id: site_language
+  targets: [site_preferences.languages]
+  format: chips_single
+  importance: 3
+  parser: languages
+  copy:
+    title: {en: "Which language should your website be in?", hi: "आपकी वेबसाइट किस भाषा में हो?"}
+  options:
+    - {value: en, label: {en: "English", hi: "English"}}
+    - {value: hi, label: {en: "हिंदी", hi: "हिंदी"}}
+
+- id: certifications
+  targets: [proof.certifications]
+  format: list_builder
+  importance: 4
+  applies_to: [clinic]
+  parser: list_strings
+  copy:
+    title: {en: "Your degrees and registrations?", hi: "आपकी डिग्रियाँ और रजिस्ट्रेशन?"}
+    help: {en: "We only show what you add here.", hi: "हम सिर्फ़ वही दिखाएँगे जो आप यहाँ जोड़ेंगे।"}
+    item: {en: qualification, hi: डिग्री}
+
+- id: delivery
+  targets: ["session:delivery"]
+  format: chips_single
+  importance: 2
+  applies_to: [bakery_cafe]
+  parser: delivery
+  copy:
+    title: {en: "Do you deliver?", hi: "क्या आप होम डिलीवरी करते हैं?"}
+  options:
+    - {value: "yes", label: {en: "Yes, we deliver", hi: "हाँ, डिलीवरी करते हैं"}}
+    - {value: "no", label: {en: "No, pick-up only", hi: "नहीं, दुकान से लेना होगा"}}
+
+- id: landmark
+  targets: [location.landmark_notes]
+  format: voice_or_text
+  importance: 2
+  applies_to: [bakery_cafe, salon_spa, clinic, tutor_coaching, other]
+  depends_on: [{path: primary_goal, in: [walk_ins, bookings]}]
+  parser: text
+  copy:
+    title: {en: "Any landmark that helps people find you?", hi: "कोई निशानी जिससे लोग आपको आसानी से ढूंढ सकें?"}
+
+- id: year_started
+  targets: [identity.year_started]
+  format: voice_or_text
+  importance: 2
+  parser: year
+  similar_to: [story_origin]
+  copy:
+    title: {en: "Which year did you start?", hi: "आपने किस साल शुरू किया?"}
+    input: {en: number, hi: number}

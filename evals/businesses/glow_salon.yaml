@@ -1,0 +1,77 @@
+id: glow_salon
+query: {name: "Glow Salon", city: Pune}
+category: salon_spa
+owner_phone: "+919000000102"
+site_language: en
+
+places:
+  place_id: mock_glow_salon
+  name: "Glow Salon"
+  category: salon_spa
+  types: [beauty_salon, hair_care]
+  address: "Shop 3, Lane 5, Koregaon Park, Pune 411001"
+  city: Pune
+  coords: {lat: 18.5362, lng: 73.8940}
+  phone: "+91 90000 00102"
+  google_maps_url: "https://maps.google.com/?cid=mock-glow-salon"
+  rating: 4.8
+  review_count: 236
+  hours:
+    mon: []
+    tue: [["10:00", "20:00"]]
+    wed: [["10:00", "20:00"]]
+    thu: [["10:00", "20:00"]]
+    fri: [["10:00", "20:00"]]
+    sat: [["09:00", "21:00"]]
+    sun: [["09:00", "21:00"]]
+  reviews:
+    - {author: "Pooja K.", rating: 5, date: "2026-11-11", text: "Got my bridal trial done here. Anjali di listened to exactly what I wanted."}
+    - {author: "Farah S.", rating: 5, date: "2026-10-03", text: "Very hygienic, they open a new kit in front of you."}
+    - {author: "Neha G.", rating: 4, date: "2026-09-19", text: "Lovely hair spa. Book ahead on weekends."}
+  new_reviews: []
+  photos:
+    - {tag: interior, caption: "Salon interior", attribution: "Photo from Google Maps"}
+
+photos:
+  rate_card.jpg:
+    kind: rate_card
+    business_name: "Glow Salon"
+    items:
+      - {name: "Haircut (women)", price: 450, category: Hair}
+      - {name: "Haircut (men)", price: 250, category: Hair}
+      - {name: "Hair Spa", price: 1200, category: Hair}
+      - {name: "Global Hair Colour", price: 2500, price_max: 4500, category: Hair}
+      - {name: "Clean-up Facial", price: 800, category: Skin}
+      - {name: "Bridal Makeup", price: 15000, price_max: 25000, category: Bridal}
+  interior.jpg: {kind: interior, tags: [interior], caption: "Our chairs by the window"}
+  team.jpg: {kind: team, tags: [team], caption: "Anjali and the Glow team"}
+
+voice_language: en
+voice_transcripts:
+  story_customer: >-
+    A bride came to us two days before her wedding crying because another parlour had ruined her hair colour.
+    We stayed back till midnight and fixed it. She still sends us photos from that day.
+    Hygiene is non-negotiable for me, every client gets a freshly sterilised kit.
+  story_origin: >-
+    I worked in big salons in Mumbai for eight years before opening Glow in 2018.
+    I wanted a place where women feel listened to, not rushed.
+
+must_haves_extra: []
+
+interview:
+  category: salon_spa
+  goal: bookings
+  whatsapp: same
+  story_customer: voice
+  story_origin: voice
+  differentiators: [hygiene, bridal, listen]
+  audience: [women, brides]
+  tagline_pick: b
+  look_pick: a
+  look_pick_2: a
+  slider_modern: 0.7
+  slider_price: 0.75
+  site_language: en
+  photo_product: skip
+  bestsellers: first:2
+uploads: [rate_card.jpg, team.jpg]

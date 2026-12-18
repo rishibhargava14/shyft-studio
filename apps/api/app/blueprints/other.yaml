@@ -1,0 +1,19 @@
+category: other
+label: {en: "Local business", hi: "लोकल बिज़नेस"}
+schema_type: LocalBusiness
+noun: {en: shop, hi: दुकान}
+required_fields: [identity.name, location.address, contact.phone, hours.weekly, offerings, primary_goal]
+recommended_pages: [{slug: "/", title: Home}]
+default_cta: call
+must_have_sections: [hours_location_map, offerings_grid]
+offerings_section: offerings_grid
+theme_bias: {}
+order_by_goal:
+  default: [hero, offerings_grid, owner_quote, about_story, gallery, reviews, hours_location_map, faq, contact_cta, footer]
+differentiator_options:
+  - {value: honest, en: "Honest service", hi: "ईमानदार सेवा"}
+  - {value: experienced, en: "Years of experience", hi: "सालों का अनुभव"}
+  - {value: fair_prices, en: "Fair prices", hi: "सही दाम"}
+audience_options:
+  - {value: locals, en: "People nearby", hi: "आस-पास के लोग"}
+  - {value: families, en: "Families", hi: "परिवार"}

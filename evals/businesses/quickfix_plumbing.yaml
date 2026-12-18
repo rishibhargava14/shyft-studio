@@ -1,0 +1,71 @@
+id: quickfix_plumbing
+query: {name: "QuickFix Plumbing", city: Bengaluru}
+category: home_services
+owner_phone: "+919000000103"
+site_language: en
+
+places:
+  place_id: mock_quickfix_plumbing
+  name: "QuickFix Plumbing"
+  category: home_services
+  types: [plumber]
+  address: "Near HSR BDA Complex, Sector 6, HSR Layout, Bengaluru 560102"
+  city: Bengaluru
+  coords: {lat: 12.9116, lng: 77.6389}
+  phone: "+91 90000 00103"
+  google_maps_url: "https://maps.google.com/?cid=mock-quickfix-plumbing"
+  rating: 4.5
+  review_count: 97
+  hours:
+    mon: [["07:00", "22:00"]]
+    tue: [["07:00", "22:00"]]
+    wed: [["07:00", "22:00"]]
+    thu: [["07:00", "22:00"]]
+    fri: [["07:00", "22:00"]]
+    sat: [["07:00", "22:00"]]
+    sun: [["08:00", "20:00"]]
+  reviews:
+    - {author: "Vikram R.", rating: 5, date: "2026-11-28", text: "Pipe burst at 10 pm, Ravi reached in 40 minutes. Told the price before starting."}
+    - {author: "Lakshmi N.", rating: 4, date: "2026-10-15", text: "Fixed our leaking tap and flush quickly. Fair charges."}
+  new_reviews: []
+  photos: []
+
+photos:
+  rate_card.jpg:
+    kind: rate_card
+    business_name: "QuickFix Plumbing"
+    items:
+      - {name: "Visit & inspection", price: 199, category: Basic}
+      - {name: "Tap / mixer repair", price: 249, category: Repairs}
+      - {name: "Flush tank repair", price: 349, category: Repairs}
+      - {name: "Blockage removal", price: 499, price_max: 1200, category: Repairs}
+      - {name: "Water tank cleaning", price: 1499, category: Cleaning}
+  van.jpg: {kind: product, tags: [team], caption: "Our service van"}
+
+voice_language: en
+voice_transcripts:
+  story_customer: >-
+    Most of our calls come at night when a pipe suddenly bursts. In HSR and Koramangala we reach within one hour.
+    We always tell the price before starting the work, no surprises at the end.
+  story_origin: >-
+    I started QuickFix in 2016 with my cousin. We were tired of seeing people overcharged for small repairs.
+
+service_area: [HSR Layout, Koramangala, BTM Layout, Bellandur, Electronic City]
+must_haves_extra: []
+
+interview:
+  category: home_services
+  goal: calls
+  whatsapp: same
+  service_area: [HSR Layout, Koramangala, BTM Layout, Bellandur, Electronic City]
+  story_customer: voice
+  story_origin: voice
+  differentiators: [fast, upfront_price, night]
+  audience: [homes, societies]
+  tagline_pick: b
+  look_pick: a
+  look_pick_2: b
+  slider_modern: 0.6
+  site_language: en
+  photo_product: skip
+uploads: [rate_card.jpg]

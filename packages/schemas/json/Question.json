@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "OptionOut": {
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "preview": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preview"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "title": "OptionOut",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "question_id": {
+      "title": "Question Id",
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "chips_single",
+        "chips_multi",
+        "this_or_that",
+        "slider",
+        "voice_or_text",
+        "photo_request",
+        "list_builder",
+        "confirm_card",
+        "hours_picker"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "help": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Help"
+    },
+    "options": {
+      "items": {
+        "$ref": "#/$defs/OptionOut"
+      },
+      "title": "Options",
+      "type": "array"
+    },
+    "slider": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Slider"
+    },
+    "prefill": {
+      "anyOf": [
+        {},
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prefill"
+    },
+    "summary_points": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Summary Points",
+      "type": "array"
+    },
+    "progress_text": {
+      "title": "Progress Text",
+      "type": "string"
+    },
+    "questions_asked": {
+      "title": "Questions Asked",
+      "type": "integer"
+    },
+    "remaining_estimate": {
+      "title": "Remaining Estimate",
+      "type": "integer"
+    },
+    "can_skip": {
+      "default": true,
+      "title": "Can Skip",
+      "type": "boolean"
+    },
+    "language": {
+      "default": "en",
+      "enum": [
+        "en",
+        "hi"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "done": {
+      "default": false,
+      "title": "Done",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "session_id",
+    "question_id",
+    "format",
+    "title",
+    "progress_text",
+    "questions_asked",
+    "remaining_estimate"
+  ],
+  "title": "Question",
+  "type": "object"
+}
