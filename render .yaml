@@ -1,13 +1,5 @@
 # Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo.
-# Creates a free Postgres database + the API + the web app, all in one region, and wires them together.
-databases:
-  - name: shyft-db
-    plan: free
-    region: oregon
-    databaseName: shyft
-    user: shyft
-    ipAllowList: []   # internal connections only (API -> DB), nothing public
-
+# Creates the API + the web app. DATABASE_URL is pasted in once (existing Postgres).
 services:
   - type: web
     name: rishibhargava14-shyft-api
@@ -19,9 +11,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: shyft-db
-          property: connectionString
+        sync: false   # paste your existing Render Postgres URL when asked
       - key: APP_SECRET
         generateValue: true
       - key: MOCK_MODE
