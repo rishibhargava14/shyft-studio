@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import logging
@@ -125,7 +126,7 @@ def _log_call(ctx: AgentContext, agent: str, prompt_id: str, provider: LLMProvid
     ))
 
 
-async def run_structured(
+async def _run_structured_once(
     agent_name: str,
     prompt_id: str,
     output_model: type[T],
@@ -207,3 +208,48 @@ async def run_structured(
             )
             log.warning("agent %s attempt %s invalid output: %s", agent_name, attempt, retry_error[:200])
     raise AgentOutputError(f"{agent_name} returned invalid output twice: {retry_error}")
+
+
+_TRANSIENT = ("429", "503", "500", "resource_exhausted", "unavailable", "overloaded", "deadline", "timeout", "timed out",
+              "rate limit", "quota", "temporarily", "connection", "internal")
+
+
+def _is_transient(exc: Exception) -> bool:
+    text = f"{type(exc).__name__} {exc}".lower()
+    return any(t in text for t in _TRANSIENT)
+
+
+async def run_structured(
+    agent_name: str,
+    prompt_id: str,
+    output_model: type[T],
+    context: dict[str, Any],
+    ctx: AgentContext,
+    **kw: Any,
+) -> T:
+    """`_run_structured_once` plus provider-failure handling.
+
+    Rate limits / overload (very common on Gemini's free tier, where a site build makes many calls at once) are
+    retried with backoff. Every other provider failure (bad key, wrong model, no access) is recorded in llm_calls
+    and the log with its real message, so /admin/llm and the Render logs show WHY instead of a generic failure.
+    """
+    delays = (4, 12, 30)
+    for i in range(len(delays) + 1):
+        try:
+            return await _run_structured_once(agent_name, prompt_id, output_model, context, ctx, **kw)
+        except (AgentOutputError, asyncio.CancelledError):
+            raise
+        except Exception as exc:  # noqa: BLE001 - provider / network / auth failure
+            msg = f"{type(exc).__name__}: {str(exc)[:600]}"
+            try:
+                provider = ctx.provider(kw.get("provider_kind", "llm"))
+                _log_call(ctx, agent_name, prompt_id, provider, _hash_inputs(context), error=msg[:1500], attempt=i + 1)
+            except Exception:  # noqa: BLE001
+                pass
+            if i < len(delays) and _is_transient(exc):
+                log.warning("agent %s provider error (retry %s in %ss): %s", agent_name, i + 1, delays[i], msg[:300])
+                await asyncio.sleep(delays[i])
+                continue
+            log.error("agent %s provider error: %s", agent_name, msg)
+            raise AgentOutputError(f"{agent_name} could not reach the model: {msg}") from exc
+    raise AgentOutputError(f"{agent_name} failed")  # unreachable
