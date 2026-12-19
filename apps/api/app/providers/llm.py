@@ -40,7 +40,7 @@ class GeminiProvider(LLMProvider):
     def adk_model(self, agent_key: str) -> BaseLlm | str:
         from google.adk.models import Gemini
 
-        model = (self.cred.model or "gemini-2.5-flash").removeprefix("gemini/")
+        model = (self.cred.model or "gemini-3.8-flash").removeprefix("gemini/")
         if self.cred.api_key:
             from google.genai import Client
 

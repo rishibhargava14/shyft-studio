@@ -24,7 +24,7 @@ KINDS: tuple[str, ...] = ("llm", "vision", "stt", "places", "stock", "channel")
 # Catalogue shown in Settings. "Any LiteLLM provider" is accepted too: provider is free text.
 PROVIDER_CATALOGUE: dict[str, list[dict[str, Any]]] = {
     "llm": [
-        {"provider": "gemini", "label": "Google Gemini", "models": ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"]},
+        {"provider": "gemini", "label": "Google Gemini", "models": ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-pro"]},
         {"provider": "anthropic", "label": "Anthropic Claude", "models": ["claude-sonnet-4-5", "claude-haiku-4-5", "claude-opus-4-1"]},
         {"provider": "openai", "label": "OpenAI", "models": ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"]},
         {"provider": "groq", "label": "Groq", "models": ["llama-3.3-70b-versatile"]},
@@ -34,7 +34,7 @@ PROVIDER_CATALOGUE: dict[str, list[dict[str, Any]]] = {
         {"provider": "mock", "label": "Mock (no key, deterministic)", "models": ["mock"], "needs_key": False},
     ],
     "vision": [
-        {"provider": "gemini", "label": "Google Gemini", "models": ["gemini-2.5-flash", "gemini-2.5-pro"]},
+        {"provider": "gemini", "label": "Google Gemini", "models": ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-pro"]},
         {"provider": "openai", "label": "OpenAI", "models": ["gpt-4o-mini", "gpt-4o"]},
         {"provider": "anthropic", "label": "Anthropic Claude", "models": ["claude-sonnet-4-5"]},
         {"provider": "mock", "label": "Mock", "models": ["mock"], "needs_key": False},

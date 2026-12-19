@@ -15,10 +15,12 @@ export default function GeneratePage() {
   const { t } = useI18n();
   const [current, setCurrent] = useState<Step | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  const [detail, setDetail] = useState<string | null>(null);
   const started = useRef(false);
 
   const run = useCallback(async () => {
     setFailed(null);
+    setDetail(null);
     setCurrent(null);
     try {
       const { job_id } = await api<{ job_id: string }>(`/businesses/${id}/generate`, { method: "POST" });
@@ -36,6 +38,11 @@ export default function GeneratePage() {
         const data = (e as MessageEvent).data;
         if (data) {
           es.close();
+          try {
+            setDetail((JSON.parse(data) as { error?: string }).error ?? null);
+          } catch {
+            setDetail(null);
+          }
           setFailed(t("gen_failed"));
         }
       });
@@ -56,7 +63,14 @@ export default function GeneratePage() {
       <TopBar title={t("gen_title")} />
       <main className="mx-auto max-w-md px-5 py-8">
         {failed ? (
-          <ErrorState message={failed} onRetry={run} />
+          <>
+            <ErrorState message={failed} onRetry={run} />
+            {detail && (
+              <p className="mt-3 break-words rounded-xl bg-stone-100 p-3 text-xs text-stone-600" data-testid="gen-error-detail">
+                {detail}
+              </p>
+            )}
+          </>
         ) : (
           <>
             <h1 className="text-2xl font-bold">{t("gen_title")}</h1>

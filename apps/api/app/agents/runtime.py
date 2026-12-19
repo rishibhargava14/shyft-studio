@@ -7,8 +7,10 @@ import hashlib
 import json
 import logging
 import queue
+import re
 import threading
 import time
+import weakref
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -20,7 +22,7 @@ from google.genai import types
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from pydantic import BaseModel, ValidationError
 
-from app.config import API_ROOT
+from app.config import API_ROOT, get_settings
 from app.credentials import ResolvedCredential, resolve
 from app.db import session_scope
 from app.models import LlmCall
@@ -212,11 +214,51 @@ async def _run_structured_once(
 
 _TRANSIENT = ("429", "503", "500", "resource_exhausted", "unavailable", "overloaded", "deadline", "timeout", "timed out",
               "rate limit", "quota", "temporarily", "connection", "internal")
+# A per-day quota stays exhausted for hours: retrying only makes the owner wait for nothing.
+_DAILY_QUOTA = ("perday", "per day", "per_day", "daily")
+
+_SEMAPHORES: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]" = weakref.WeakKeyDictionary()
+
+
+def _llm_slot() -> asyncio.Semaphore:
+    """One semaphore per event loop. A site build fires ~10 writing calls with asyncio.gather; Gemini's free tier
+    allows about 10 requests a minute, so unbounded fan-out turns into a wall of 429s. LLM_MAX_CONCURRENCY caps it."""
+    loop = asyncio.get_running_loop()
+    sem = _SEMAPHORES.get(loop)
+    if sem is None:
+        sem = _SEMAPHORES[loop] = asyncio.Semaphore(max(1, get_settings().llm_max_concurrency))
+    return sem
 
 
 def _is_transient(exc: Exception) -> bool:
     text = f"{type(exc).__name__} {exc}".lower()
+    if any(t in text for t in _DAILY_QUOTA):
+        return False
     return any(t in text for t in _TRANSIENT)
+
+
+_RETRY_HINT = re.compile(r"retry(?:delay)?\W{1,6}(?:in\s+)?(\d+(?:\.\d+)?)\s*s", re.IGNORECASE)
+
+
+def _server_delay(msg: str) -> float | None:
+    """Gemini 429s say 'Please retry in 23.4s' / "retryDelay": "23s". Honour it instead of guessing."""
+    m = _RETRY_HINT.search(msg)
+    return float(m.group(1)) if m else None
+
+
+def _explain(msg: str) -> str:
+    """Plain-words prefix for the failures people actually hit, so the UI / admin page says what to fix."""
+    low = msg.lower()
+    if any(t in low for t in ("access_token_type_unsupported", "api_key_invalid", "api key not valid", "unauthenticated",
+                              "api_key_service_blocked", "permission_denied", "missing key inputs")):
+        return ("The Gemini key was rejected. Create a Gemini API key in Google AI Studio (not a Vertex/Cloud key), "
+                "paste the whole key into GEMINI_API_KEY with no quotes or spaces, and redeploy. ")
+    if "no longer available" in low or "not_found" in low or ("404" in low and "not found" in low):
+        return ("The model is not available for this key. Set LLM_MODEL and VISION_MODEL to gemini-3.8-flash "
+                "(older gemini-2.5-* models are limited to accounts that used them recently) and redeploy. ")
+    if any(t in low for t in _DAILY_QUOTA) and ("quota" in low or "429" in low or "resource_exhausted" in low):
+        return "The daily Gemini quota for this key is used up. Wait for the reset or use a key with billing enabled. "
+    return ""
 
 
 async def run_structured(
@@ -230,13 +272,15 @@ async def run_structured(
     """`_run_structured_once` plus provider-failure handling.
 
     Rate limits / overload (very common on Gemini's free tier, where a site build makes many calls at once) are
-    retried with backoff. Every other provider failure (bad key, wrong model, no access) is recorded in llm_calls
-    and the log with its real message, so /admin/llm and the Render logs show WHY instead of a generic failure.
+    retried with backoff that follows the server's own "retry in Ns" hint, and the number of calls in flight is
+    capped (LLM_MAX_CONCURRENCY). Every other provider failure (bad key, wrong model, no access) is recorded in
+    llm_calls and the log with its real message, so /admin/llm and the Render logs show WHY instead of a generic failure.
     """
-    delays = (4, 12, 30)
+    delays = (5, 15, 30, 60)
     for i in range(len(delays) + 1):
         try:
-            return await _run_structured_once(agent_name, prompt_id, output_model, context, ctx, **kw)
+            async with _llm_slot():
+                return await _run_structured_once(agent_name, prompt_id, output_model, context, ctx, **kw)
         except (AgentOutputError, asyncio.CancelledError):
             raise
         except Exception as exc:  # noqa: BLE001 - provider / network / auth failure
@@ -247,9 +291,10 @@ async def run_structured(
             except Exception:  # noqa: BLE001
                 pass
             if i < len(delays) and _is_transient(exc):
-                log.warning("agent %s provider error (retry %s in %ss): %s", agent_name, i + 1, delays[i], msg[:300])
-                await asyncio.sleep(delays[i])
+                wait = min(90.0, max(delays[i], (_server_delay(msg) or 0) + 1))
+                log.warning("agent %s provider error (retry %s in %ss): %s", agent_name, i + 1, wait, msg[:300])
+                await asyncio.sleep(wait)
                 continue
             log.error("agent %s provider error: %s", agent_name, msg)
-            raise AgentOutputError(f"{agent_name} could not reach the model: {msg}") from exc
+            raise AgentOutputError(f"{agent_name} could not reach the model. {_explain(msg)}{msg}") from exc
     raise AgentOutputError(f"{agent_name} failed")  # unreachable

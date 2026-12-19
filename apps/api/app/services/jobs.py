@@ -110,7 +110,7 @@ async def run_job(job_id: str) -> None:
             j = db.get(Job, job_id)
             j.status, j.error, j.finished_at = "failed", str(exc)[:2000], datetime.now(UTC)
             db.add(JobEvent(job_id=job_id, kind="error", message="Something went wrong. Please try again.",
-                            data={"error": str(exc)[:300]}))
+                            data={"error": str(exc)[:500]}))
     finally:
         job_id_var.reset(token)
 

@@ -28,6 +28,20 @@ services:
         value: "true"
       - key: STORAGE_BACKEND
         value: local
+      # Real writing/photo models with the demo login. GEMINI_API_KEY is pasted once in the dashboard.
+      - key: REAL_AI
+        value: "true"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.8-flash
+      - key: VISION_PROVIDER
+        value: gemini
+      - key: VISION_MODEL
+        value: gemini-3.8-flash
+      - key: GEMINI_API_KEY
+        sync: false
+      # Optional: REDIS_URL (Key Value in the SAME region as this service). Leave unset to use the in-memory limiter.
 
   - type: web
     name: rishibhargava14-shyft-web

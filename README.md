@@ -69,7 +69,7 @@ For real mode, set `MOCK_MODE=false` and configure the providers you want in `.e
 
 ```bash
 LLM_PROVIDER=gemini            # or anthropic, openai, groq, openrouter, mistral, ollama, or any LiteLLM prefix
-LLM_MODEL=gemini-2.5-flash
+LLM_MODEL=gemini-3.8-flash
 GEMINI_API_KEY=...
 VISION_PROVIDER=gemini
 STT_PROVIDER=whisper_api       # OPENAI_API_KEY
@@ -89,7 +89,7 @@ Any provider left unset falls back to its mock, so you can turn things on one at
 MOCK_MODE=true
 REAL_AI=true
 LLM_PROVIDER=gemini
-LLM_MODEL=gemini-2.5-flash
+LLM_MODEL=gemini-3.8-flash
 GEMINI_API_KEY=...
 VISION_PROVIDER=gemini
 

@@ -40,11 +40,12 @@ class Settings(BaseSettings):
     s3_secret_key: str = "minioadmin"
 
     llm_provider: str = "mock"
-    llm_model: str = "gemini-2.5-flash"
+    llm_max_concurrency: int = 3  # model calls in flight at once (free Gemini keys allow ~10 requests/minute)
+    llm_model: str = "gemini-3.8-flash"
     gemini_api_key: str = ""
     anthropic_api_key: str = ""
     vision_provider: str = "mock"
-    vision_model: str = "gemini-2.5-flash"
+    vision_model: str = "gemini-3.8-flash"
     stt_provider: str = "mock"
     openai_api_key: str = ""
     google_places_api_key: str = ""
