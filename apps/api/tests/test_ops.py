@@ -204,10 +204,8 @@ def test_insights_and_weekly_digest(client, auth):
 
 def test_top_up_slots_keeps_booking_demo_bookable(client):
     """A published booking site always has upcoming slots; sites without booking get none."""
-    from app.db import session_scope
-    from app.models import Business, SiteSpecVersion
-    from app.ops.leads import booking_services, open_slots, top_up_slots
-    from sqlalchemy import select
+
+    from app.ops.leads import booking_services
 
     spec = {"pages": [{"sections": [{"type": "services_with_booking", "props": {
         "booking": {"enabled": True}, "items": [{"name": "Haircut"}, {"name": "Facial"}]}}]}]}

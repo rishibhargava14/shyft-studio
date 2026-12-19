@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     )
 
     mock_mode: bool = True
+    # With MOCK_MODE=true, REAL_AI=true still sends writing, photo-reading and voice calls to the real models set in
+    # LLM_PROVIDER / VISION_PROVIDER / STT_PROVIDER. Login (code 123456), Places, WhatsApp and DNS stay mocked, so
+    # you can demo and evaluate a real model without Twilio or Google Places.
+    real_ai: bool = False
     app_secret: str = "dev-secret-change-me"
     app_url: str = "http://localhost:3000"
     api_url: str = "http://localhost:8000"
@@ -25,6 +29,7 @@ class Settings(BaseSettings):
     run_worker: bool = True
     run_scheduler: bool = True  # daily nudges + weekly digest (periodic jobs in the worker)
     log_level: str = "INFO"
+    redis_url: str = ""  # shared rate limiting across API replicas; empty = in-memory (single process only)
 
     database_url: str = f"sqlite:///{(API_ROOT / 'data' / 'dukaan.db').as_posix()}"
     storage_backend: str = "local"
@@ -75,6 +80,11 @@ class Settings(BaseSettings):
     @property
     def is_sqlite(self) -> bool:
         return self.database_url.startswith("sqlite")
+
+
+    @property
+    def ai_is_mock(self) -> bool:
+        return self.mock_mode and not self.real_ai
 
 
 @lru_cache

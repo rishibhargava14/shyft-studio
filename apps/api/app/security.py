@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import logging
 import time
 from collections import defaultdict, deque
 
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 
 from app.config import get_settings
+
+log = logging.getLogger("dukaan.security")
 
 TOKEN_MAX_AGE = 60 * 60 * 24 * 30
 
@@ -61,4 +64,39 @@ class RateLimiter:
         self.hits.clear()
 
 
-rate_limiter = RateLimiter()
+class RedisRateLimiter:
+    """Fixed-window limiter shared by every API replica (INCR + EXPIRE). Same interface as RateLimiter.
+
+    Fixed windows allow up to 2x the limit across a window boundary; that is fine for abuse control. If Redis is
+    unreachable we fail OPEN (allow) and log, because a cache outage must not lock every owner out of login.
+    """
+
+    def __init__(self, client) -> None:  # a redis.Redis-compatible client
+        self.r = client
+
+    def allow(self, bucket: str, client: str, limit: int, window_s: int) -> bool:
+        key = f"rl:{bucket}:{client}"
+        try:
+            n = self.r.incr(key)
+            if n == 1:
+                self.r.expire(key, window_s)
+            return int(n) <= limit
+        except Exception:  # noqa: BLE001
+            log.exception("rate limiter backend unavailable; allowing request")
+            return True
+
+    def reset(self) -> None:
+        for k in self.r.scan_iter("rl:*"):
+            self.r.delete(k)
+
+
+def build_rate_limiter():
+    url = get_settings().redis_url
+    if not url:
+        return RateLimiter()
+    import redis  # optional dependency: pip install "dukaan-api[redis]"
+
+    return RedisRateLimiter(redis.Redis.from_url(url, socket_timeout=1, socket_connect_timeout=1))
+
+
+rate_limiter = build_rate_limiter()

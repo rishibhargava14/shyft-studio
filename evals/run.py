@@ -168,7 +168,7 @@ def main() -> int:
         for r in results:
             if "spec" in r:
                 (out / f"{r['id']}.json").write_text(json.dumps(r["spec"], ensure_ascii=False, indent=1), encoding="utf-8")
-    md, passed = report(results, get_settings().mock_mode)
+    md, passed = report(results, get_settings().ai_is_mock)
     if not args.only:
         REPORT.write_text(md + "\n", encoding="utf-8")
     print(md)
