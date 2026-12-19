@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 WORKDIR /srv
 COPY apps/api/pyproject.toml ./
-RUN pip install --no-cache-dir uv && uv pip install --system -r pyproject.toml && uv pip install --system "psycopg[binary]" boto3
+RUN pip install --no-cache-dir uv && uv pip install --system -r pyproject.toml && uv pip install --system "psycopg[binary]" boto3 "redis>=5"
 COPY apps/api/ ./
 COPY evals/ /evals/
 ENV PORT=8000

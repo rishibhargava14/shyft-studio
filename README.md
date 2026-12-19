@@ -80,6 +80,25 @@ CHANNEL_PROVIDER=twilio        # or whatsapp_cloud (see below)
 
 Any provider left unset falls back to its mock, so you can turn things on one at a time.
 
+### Run a real model (with the demo login)
+
+`MOCK_MODE=true` fakes everything. To see a real model without setting up Twilio or Google Places, keep `MOCK_MODE=true` and add `REAL_AI=true`. Writing, photo reading and voice then use the real models from `LLM_PROVIDER`, `VISION_PROVIDER` and `STT_PROVIDER`; login (code `123456`), Places, WhatsApp and DNS stay mocked.
+
+```bash
+# apps/api/.env  (or the repo-root .env)
+MOCK_MODE=true
+REAL_AI=true
+LLM_PROVIDER=gemini
+LLM_MODEL=gemini-2.5-flash
+GEMINI_API_KEY=...
+VISION_PROVIDER=gemini
+
+pnpm demo          # then open /admin/llm to see every real call with latency, tokens and retries
+pnpm eval          # the six golden businesses against the real model; the report header says "real models"
+```
+
+`pnpm eval` with `REAL_AI=true` is the honest quality run: `Caught → removed` and the retry counts in `/admin/llm` are no longer zero by construction.
+
 ### Owners can bring their own keys
 
 In the app, **Settings → AI models & API keys** lets each owner choose a provider and model and paste their own key for every service: writing (LLM), reading photos, voice notes, business lookup, stock photos and the WhatsApp channel. Any LiteLLM provider works for text and vision. Keys are encrypted at rest with a key derived from `APP_SECRET` and are never sent back to the browser; only the last four characters are shown. Lookup order is the **owner's key → server `.env` → mock**. "Test the connection" makes one tiny structured call with the chosen model.
@@ -178,7 +197,7 @@ See [DECISIONS.md](DECISIONS.md) for the reasoning behind each piece.
 | Types | Pydantic → JSON Schema → generated TypeScript types | API and UI cannot drift apart. |
 | Deploy | **Docker** images + **Render** Blueprint (`render.yaml`) | Two services (API, web) and one Postgres, created from a single file. |
 
-The full list of 80 decisions, with the alternatives considered, is in [DECISIONS.md](DECISIONS.md).
+The full list of 83 decisions, with the alternatives considered, is in [DECISIONS.md](DECISIONS.md).
 
 ## Repository layout
 
@@ -250,7 +269,10 @@ Things to know on the free tier:
 This is a working demo of the approach, not a production product.
 
 - **The hosted demo runs in mock mode.** The writing model, photo reading, voice transcription, Google Places and the WhatsApp channel are deterministic fakes that use the same prompts, schemas and validation as the real providers. Real providers need your own keys (`MOCK_MODE=false`, see above). The eval and Lighthouse numbers come from the default mock configuration; with a real model the FactChecker still enforces the rules, but wording quality depends on the model.
-- **Login is not real authentication in mock mode.** Any phone number works and the code is always `123456`.
+- **Login is not real authentication in mock mode.** Any phone number works and the code is always `123456`. With `MOCK_MODE=false` the code is random, expires in 10 minutes and allows 5 attempts, but it needs a working WhatsApp/SMS channel to be delivered.
+- **Rate limiting** is in memory by default (one API process). Set `REDIS_URL` to share counters across replicas (fixed window, fails open if Redis is down).
+- **Outbound fetches are SSRF-guarded** (`app/netguard.py`): owner-supplied website URLs and Google photo URLs must be http(s) on ports 80/443 and resolve only to public IPs; redirects are re-checked and responses are size-capped. Residual risk: a DNS-rebinding race between the check and the connection; production should also fetch from an egress-restricted worker.
+- **Prompt injection** is contained structurally (typed schema outputs, exact-substring quotes, ops validated against the owner's own message, YES before anything goes live) but there is no dedicated injection classifier yet.
 - **WhatsApp is simulated on the hosted demo.** Updates go through the in-app chat. Twilio and WhatsApp Cloud API adapters are implemented but need accounts, webhooks and keys.
 - **Voice notes** return a scripted answer in mock mode. Local `faster-whisper` is optional and not installed by default because of its size.
 - **One-page sites only.** Each blueprint recommends a single `/` page, by design for phone visitors (DECISIONS #37). Only English and Hindi (with Hinglish input) are supported.
@@ -263,7 +285,7 @@ This is a working demo of the approach, not a production product.
 
 I used AI tools throughout and kept the conversations as part of this submission. They are in [`chat-history/`](chat-history/).
 
-**Planning and decisions.** The project is spec-driven: [BUILD_SPEC.md](BUILD_SPEC.md) is the product spec, [PLAN.md](PLAN.md) maps it to phases and files, and [DECISIONS.md](DECISIONS.md) records 80 numbered decisions with the alternatives considered and why each was chosen or rejected.
+**Planning and decisions.** The project is spec-driven: [BUILD_SPEC.md](BUILD_SPEC.md) is the product spec, [PLAN.md](PLAN.md) maps it to phases and files, and [DECISIONS.md](DECISIONS.md) records 83 numbered decisions with the alternatives considered and why each was chosen or rejected.
 
 **Tools used**
 

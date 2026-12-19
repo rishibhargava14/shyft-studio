@@ -100,7 +100,7 @@ def _env_credential(kind: str) -> ResolvedCredential:
     s = get_settings()
     if kind == "llm":
         prov = s.llm_provider.lower()
-        if s.mock_mode or prov == "mock":
+        if s.ai_is_mock or prov == "mock":
             return ResolvedCredential("llm", "mock", "mock", origin="mock")
         key = {"gemini": s.gemini_api_key, "anthropic": s.anthropic_api_key, "openai": s.openai_api_key}.get(prov)
         model = s.llm_model
@@ -109,13 +109,13 @@ def _env_credential(kind: str) -> ResolvedCredential:
         return ResolvedCredential("llm", prov, model, key, origin="env")
     if kind == "vision":
         prov = s.vision_provider.lower()
-        if s.mock_mode or prov == "mock":
+        if s.ai_is_mock or prov == "mock":
             return ResolvedCredential("vision", "mock", "mock", origin="mock")
         key = {"gemini": s.gemini_api_key, "anthropic": s.anthropic_api_key, "openai": s.openai_api_key}.get(prov)
         return ResolvedCredential("vision", prov, s.vision_model, key, origin="env")
     if kind == "stt":
         prov = s.stt_provider.lower()
-        if s.mock_mode or prov == "mock":
+        if s.ai_is_mock or prov == "mock":
             return ResolvedCredential("stt", "mock", "mock", origin="mock")
         return ResolvedCredential("stt", prov, "whisper-1" if prov == "whisper_api" else "small", s.openai_api_key, origin="env")
     if kind == "places":

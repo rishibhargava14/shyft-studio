@@ -68,7 +68,7 @@ def health():
     with engine.connect() as conn:
         conn.execute(text("select 1"))
     s = get_settings()
-    return {"status": "ok", "mock_mode": s.mock_mode, "llm_provider": "mock" if s.mock_mode else s.llm_provider}
+    return {"status": "ok", "mock_mode": s.mock_mode, "real_ai": s.real_ai, "llm_provider": "mock" if s.ai_is_mock else s.llm_provider}
 
 
 MEDIA_TYPES = {".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",

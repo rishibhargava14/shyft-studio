@@ -16,6 +16,7 @@ from app.config import get_settings
 from app.credentials import resolve
 from app.fixtures import find_by_url, guess_category
 from app.models import Asset, Business
+from app.netguard import UnsafeURL, safe_get
 from app.providers.places import PlaceResult, places_provider
 from app.providers.vision import vision_provider
 from app.schemas.agent_io import PhotoExtraction
@@ -127,8 +128,10 @@ class GooglePlacesEnricher(Enricher):
         photo_refs = []
         for i, ph in enumerate(place.photos[:6]):
             if ph.url:
-                async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
-                    data = (await client.get(ph.url)).content
+                try:
+                    data = (await safe_get(ph.url, timeout=20, max_bytes=10_000_000)).body
+                except (UnsafeURL, httpx.HTTPError):
+                    continue
             else:  # mock fixture: synthetic placeholder image standing in for the Google photo
                 data = imagegen.scene(ph.tag, ph.caption or place.name, f"{place.place_id}-{i}")
             a = asset_svc.store_image(db, business.id, data, f"google_{i}.jpg", tags=[ph.tag],
@@ -149,14 +152,13 @@ class WebsiteEnricher(Enricher):
         if get_settings().mock_mode:
             g = find_by_url(url)
             return (g or {}).get("website", {}).get("html")
-        try:
-            async with httpx.AsyncClient(timeout=12, follow_redirects=True,
-                                         headers={"User-Agent": "DukaanSitesBot/1.0 (+site import)"}) as client:
-                r = await client.get(url)
-                if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
-                    return None
-                return r.text[: self.MAX_BYTES]
-        except httpx.HTTPError:
+        try:  # owner-supplied URL: SSRF-guarded (public IPs only, redirects re-checked, size capped)
+            r = await safe_get(url, timeout=12, max_bytes=self.MAX_BYTES,
+                               headers={"User-Agent": "DukaanSitesBot/1.0 (+site import)"})
+            if r.status_code != 200 or "html" not in r.content_type:
+                return None
+            return r.text
+        except (UnsafeURL, httpx.HTTPError):
             return None
 
     async def run(self, db, business, inp, ctx):
