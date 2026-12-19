@@ -40,14 +40,6 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Dukaan Sites API", version="0.1.0", lifespan=lifespan)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # published sites on custom domains post forms + beacons here; auth is bearer, not cookies
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-
 @app.middleware("http")
 async def request_ids(request: Request, call_next):
     rid = request.headers.get("x-request-id") or uuid.uuid4().hex[:12]
@@ -61,6 +53,18 @@ async def request_ids(request: Request, call_next):
         request_id_var.reset(token)
     response.headers["x-request-id"] = rid
     return response
+
+
+# Added LAST on purpose: Starlette makes the last-added middleware the outermost one. CORS must wrap request_ids,
+# otherwise the JSON 500 above has no Access-Control-Allow-Origin header and the browser reports a 500 as a
+# network failure ("Can't reach the server"), hiding the real error.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # published sites on custom domains post forms + beacons here; auth is bearer, not cookies
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["x-request-id"],
+)
 
 
 @app.get("/health")

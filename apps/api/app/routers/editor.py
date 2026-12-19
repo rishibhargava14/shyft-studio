@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -9,6 +11,8 @@ from app.db import get_db
 from app.deps import agent_ctx, owned_business
 from app.models import Business
 from app.sitegen.editor import EditError, EditIn, apply_edit, history, redo, restore, section_options, undo
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/businesses/{business_id}/site", tags=["editor"])
 
@@ -29,6 +33,11 @@ async def edit(body: EditIn, biz: Business = Depends(owned_business), db: Sessio
         out = await apply_edit(biz.id, ctx, body)
     except EditError as exc:
         raise HTTPException(400, str(exc))
+    except HTTPException:
+        raise
+    except Exception:  # noqa: BLE001 - model/provider failure (bad key, quota, timeout, invalid output)
+        log.exception("edit failed in the AI step business=%s action=%s", biz.id, getattr(body, "action", None))
+        raise HTTPException(503, "The writing assistant isn't available right now. Please try again in a minute.")
     fresh = db.get(Business, biz.id)
     return {**out, "history": history(fresh)}
 

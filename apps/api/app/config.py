@@ -68,6 +68,18 @@ class Settings(BaseSettings):
     max_upload_mb: int = 10
     max_audio_seconds: int = 90
 
+    @field_validator(
+        "gemini_api_key", "anthropic_api_key", "openai_api_key", "google_places_api_key", "unsplash_access_key",
+        "redis_url", "database_url", "app_url", "api_url", mode="before",
+    )
+    @classmethod
+    def _clean_secret(cls, v):
+        # Dashboards and .env imports often keep stray quotes / newlines / spaces around a pasted value.
+        # A key with a trailing newline makes every model call fail with an auth error.
+        if isinstance(v, str):
+            return "".join(v.split()).strip("\"'")
+        return v
+
     @field_validator("database_url")
     @classmethod
     def _normalize_db_url(cls, v: str) -> str:
